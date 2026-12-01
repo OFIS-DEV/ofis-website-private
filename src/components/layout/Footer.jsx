@@ -4,7 +4,9 @@ import { useLanguage } from "../../context/LanguageContext";
 import { getSiteMetadata } from "../../data/siteMetadata";
 import { getRegulators } from "../../data/regulators";
 import PdfModal from "../ui/PdfModal";
-import orchestraWhite from "../../assets/images/OrchestraWhite.png";
+import { Wordmark } from "../brand/Logo";
+import useGsap from "../../hooks/useGsap";
+import { gsap, prefersReducedMotion } from "../../lib/gsap";
 
 const quickLinkPaths = [
   "/de-essentie",
@@ -37,71 +39,63 @@ export default function Footer() {
     path,
   }));
 
+  // The wordmark rises out of the bottom edge as the footer comes into view.
+  const scope = useGsap((root) => {
+    if (prefersReducedMotion()) return;
+    gsap.fromTo(
+      root.querySelector("[data-footer-mark]"),
+      { yPercent: 55 },
+      {
+        yPercent: 0,
+        ease: "none",
+        scrollTrigger: { trigger: root, start: "top bottom", end: "bottom bottom", scrub: true },
+      }
+    );
+  }, [language]);
+
   const legalLinks = legalDocs.map((doc) => ({
     label: t("footer", doc.key),
     src: doc.src,
   }));
 
+  const linkClass = "text-[15px] text-navy-200 transition-colors duration-200 hover:text-white";
+  const headClass = "text-[14px] text-navy-400";
+
   return (
     <>
-      <footer className="bg-navy-900">
-        {/* Main footer content */}
-        <div className="max-w-7xl mx-auto px-6 lg:px-8 py-16 lg:py-20">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8">
-            {/* Company */}
-            <div>
-              <img
-                src={orchestraWhite}
-                alt="Orchestra"
-                className="h-8 w-auto mb-4"
-              />
-              <p className="text-navy-300 text-sm leading-relaxed mb-6">
-                {meta.description}
-              </p>
+      <footer ref={scope} className="relative overflow-hidden bg-abyss text-white">
+        <div className="mx-auto max-w-[1320px] px-6 pt-20 sm:px-10 lg:px-14 lg:pt-24">
+          <div className="grid gap-12 border-t border-white/10 pt-14 sm:grid-cols-2 lg:grid-cols-12 lg:gap-10">
+            <div className="lg:col-span-4">
+              <p className="max-w-[38ch] text-[15px] leading-[1.7] text-navy-200">{meta.description}</p>
               <a
-                href={meta.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-sm text-navy-300 hover:text-gold-400 transition-colors"
-                aria-label="Follow us on LinkedIn"
+                href={meta.otherSite.url}
+                className="mt-6 inline-block text-[15px] font-semibold text-white underline decoration-rosewood decoration-1 underline-offset-[6px] hover:decoration-2"
               >
-                <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
-                </svg>
-                LinkedIn
+                Orchestra {meta.otherSite.label}
               </a>
             </div>
 
-            {/* Quick Links */}
-            <div>
-              <h4 className="text-sm font-semibold tracking-wider uppercase text-gold-400 mb-6">
-                {t("footer", "quickLinksTitle")}
-              </h4>
-              <ul className="space-y-3">
+            <nav aria-label={t("footer", "quickLinksTitle")} className="lg:col-span-2 lg:col-start-6">
+              <p className={headClass}>{t("footer", "quickLinksTitle")}</p>
+              <ul className="mt-5 space-y-3">
                 {quickLinks.map((link) => (
                   <li key={link.path}>
-                    <Link
-                      to={link.path}
-                      className="text-sm text-navy-300 hover:text-white transition-colors duration-200"
-                    >
-                      {link.label}
-                    </Link>
+                    <Link to={link.path} className={linkClass}>{link.label}</Link>
                   </li>
                 ))}
               </ul>
-            </div>
+            </nav>
 
-            {/* Legal */}
-            <div>
-              <h4 className="text-sm font-semibold tracking-wider uppercase text-gold-400 mb-6">
-                {t("footer", "legalTitle")}
-              </h4>
-              <ul className="space-y-3">
+            <div className="lg:col-span-3">
+              <p className={headClass}>{t("footer", "legalTitle")}</p>
+              <ul className="mt-5 space-y-3">
                 {legalLinks.map((link) => (
                   <li key={link.label}>
                     <button
+                      type="button"
                       onClick={() => openPdf(link.src, link.label)}
-                      className="text-sm text-navy-300 hover:text-white transition-colors duration-200 cursor-pointer text-left"
+                      className={`${linkClass} text-left`}
                     >
                       {link.label}
                     </button>
@@ -110,68 +104,41 @@ export default function Footer() {
               </ul>
             </div>
 
-            {/* Contact */}
-            <div>
-              <h4 className="text-sm font-semibold tracking-wider uppercase text-gold-400 mb-6">
-                {t("footer", "contactTitle")}
-              </h4>
-              <address className="not-italic space-y-3 text-sm text-navy-300">
+            <div className="lg:col-span-2">
+              <p className={headClass}>{t("footer", "contactTitle")}</p>
+              <address className="mt-5 space-y-3 not-italic text-[15px] leading-[1.7] text-navy-200">
                 <p>
                   {meta.address.street}
                   <br />
                   {meta.address.postalCode} {meta.address.city}
+                </p>
+                <p>
+                  <a href={`tel:${meta.phone.replace(/[\s()]/g, "")}`} className={linkClass}>{meta.phone}</a>
                   <br />
-                  {meta.address.country}
+                  <a href={`mailto:${meta.email}`} className={linkClass}>{meta.email}</a>
                 </p>
                 <p>
-                  <a
-                    href={`tel:${meta.phone.replace(/\s/g, "")}`}
-                    className="hover:text-white transition-colors"
-                  >
-                    {meta.phone}
-                  </a>
-                </p>
-                <p>
-                  <a
-                    href={`mailto:${meta.email}`}
-                    className="hover:text-white transition-colors"
-                  >
-                    {meta.email}
+                  <a href={meta.linkedin} target="_blank" rel="noopener noreferrer" className={linkClass}>
+                    LinkedIn
                   </a>
                 </p>
               </address>
             </div>
           </div>
+
+          <div className="mt-16 flex flex-wrap items-center justify-between gap-4 text-[13px] text-navy-400">
+            <p>
+              &copy; {new Date().getFullYear()} {meta.fullName}. {t("footer", "allRightsReserved")}
+            </p>
+            <p>
+              {regs.map((r) => r.abbreviation).join(", ")}
+            </p>
+          </div>
         </div>
 
-        {/* Bottom bar */}
-        <div className="border-t border-navy-800">
-          <div className="max-w-7xl mx-auto px-6 lg:px-8 py-8">
-            {/* Regulatory badges */}
-            <div className="flex flex-wrap items-center justify-center gap-6 mb-6">
-              {regs.map((reg) => (
-                <span
-                  key={reg.abbreviation}
-                  className="text-xs text-navy-400 font-medium tracking-wide"
-                  title={reg.name}
-                >
-                  {reg.abbreviation}
-                </span>
-              ))}
-            </div>
-            <p className="text-center text-xs text-navy-500">
-              &copy; {new Date().getFullYear()} {meta.fullName}.{" "}
-              {t("footer", "allRightsReserved")}
-              <span className="mx-2" aria-hidden="true">
-                &middot;
-              </span>
-              <a
-                href={meta.otherSite.url}
-                className="text-navy-300 hover:text-white transition-colors duration-200"
-              >
-                Orchestra {meta.otherSite.label}
-              </a>
-            </p>
+        <div aria-hidden="true" className="mt-10 overflow-hidden px-6 sm:px-10 lg:px-14">
+          <div data-footer-mark className="mx-auto max-w-[1320px]">
+            <Wordmark className="h-auto w-full text-navy-800" title="" />
           </div>
         </div>
       </footer>
