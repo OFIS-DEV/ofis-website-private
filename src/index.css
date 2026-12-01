@@ -25,72 +25,64 @@
   font-display: swap;
 }
 
-@font-face {
-  font-family: "Libre Baskerville";
-  src: url("./assets/fonts/LibreBaskerville-Regular.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Libre Baskerville";
-  src: url("./assets/fonts/LibreBaskerville-Bold.woff2") format("woff2");
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Libre Baskerville";
-  src: url("./assets/fonts/LibreBaskerville-Italic.woff2") format("woff2");
-  font-weight: 400;
-  font-style: italic;
-  font-display: swap;
-}
-
 @theme {
-  --color-navy-50: #E8EDF2;
-  --color-navy-100: #C5D3E0;
-  --color-navy-200: #9FB5CB;
-  --color-navy-300: #7897B5;
-  --color-navy-400: #5A80A5;
-  --color-navy-500: #3D6995;
-  --color-navy-600: #315A85;
-  --color-navy-700: #234670;
-  --color-navy-800: #17345B;
-  --color-navy-900: #0B2A48;
-  --color-navy-950: #061A2E;
+  /* ── Concept D · Midnight & Rosewood (test, November 2026) ─────────────
+     Class names are kept so markup stays the same:
+     navy-*      → midnight scale (900 #0A182D = surfaces, headings)
+     gold-*      → rosewood scale (400 #D49A92 = accent on midnight,
+                   700 #814942 = accent text and rules on light pages)
+     warm-gray-* → cool graphite neutrals                              */
 
-  --color-gold-50: #FAF6E8;
-  --color-gold-100: #F2E8C5;
-  --color-gold-200: #E8D89E;
-  --color-gold-300: #DEC777;
-  --color-gold-400: #D6BA59;
-  --color-gold-500: #CFAD3B;
-  --color-gold-600: #C09E35;
-  --color-gold-700: #AA8C2B;
-  --color-gold-800: #957A23;
-  --color-gold-900: #715D14;
+  --color-navy-50: #EFF4FA;
+  --color-navy-100: #E1E9F3;
+  --color-navy-200: #C4D2E5;
+  --color-navy-300: #9EB3CE;
+  --color-navy-400: #748EB1;
+  --color-navy-500: #4E6E97;
+  --color-navy-600: #35547B;
+  --color-navy-700: #244165;
+  --color-navy-800: #182E4B;
+  --color-navy-900: #0A182D;
+  --color-navy-950: #040D1C;
 
-  --color-cream: #FAFAF7;
-  --color-warm-gray-50: #F8F8F6;
-  --color-warm-gray-100: #F0F0EC;
-  --color-warm-gray-200: #E4E4DE;
-  --color-warm-gray-300: #D0D0C8;
-  --color-warm-gray-400: #A8A89E;
-  --color-warm-gray-500: #787870;
-  --color-warm-gray-600: #585850;
-  --color-warm-gray-700: #404038;
-  --color-warm-gray-800: #282820;
-  --color-warm-gray-900: #181810;
+  --color-gold-50: #FEF4F3;
+  --color-gold-100: #FAE8E5;
+  --color-gold-200: #F3D4D0;
+  --color-gold-300: #DFB1AA;
+  --color-gold-400: #D49A92;
+  --color-gold-500: #BC8179;
+  --color-gold-600: #9B5F57;
+  --color-gold-700: #814942;
+  --color-gold-800: #663934;
+  --color-gold-900: #462622;
 
-  --font-heading: "Libre Baskerville", Georgia, serif;
+  --color-cream: #F7F7F8;
+  --color-warm-gray-50: #F3F3F4;
+  --color-warm-gray-100: #E7E8E9;
+  --color-warm-gray-200: #CFD1D3;
+  --color-warm-gray-300: #AFB1B4;
+  --color-warm-gray-400: #8A8C90;
+  --color-warm-gray-500: #696C70;
+  --color-warm-gray-600: #505357;
+  --color-warm-gray-700: #3D4044;
+  --color-warm-gray-800: #2C2E31;
+  --color-warm-gray-900: #1D1E20;
+
+  --color-midnight: #0A182D;
+  --color-abyss: #040D1C;
+  --color-porcelain: #F3F3F4;
+  --color-rosewood: #D49A92;
+  --color-rosewood-deep: #814942;
+
+  /* Type system: one family. Averta, the house face, carries everything.
+     Headings are set in the regular weight, large and tightly tracked; hierarchy comes from size, not from a second typeface. */
+  --font-display: "Averta", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Averta", ui-sans-serif, system-ui, sans-serif;
   --font-body: "Averta", ui-sans-serif, system-ui, sans-serif;
 
-  --shadow-card: 0 1px 3px 0 rgba(11, 42, 72, 0.06), 0 1px 2px -1px rgba(11, 42, 72, 0.06);
-  --shadow-card-hover: 0 10px 25px -5px rgba(11, 42, 72, 0.08), 0 8px 10px -6px rgba(11, 42, 72, 0.04);
-  --shadow-nav: 0 1px 3px 0 rgba(11, 42, 72, 0.08);
+  --shadow-card: 0 1px 3px 0 rgba(10, 24, 45, 0.06), 0 1px 2px -1px rgba(10, 24, 45, 0.06);
+  --shadow-card-hover: 0 10px 25px -5px rgba(10, 24, 45, 0.08), 0 8px 10px -6px rgba(10, 24, 45, 0.04);
+  --shadow-nav: 0 1px 3px 0 rgba(10, 24, 45, 0.08);
 }
 
 @layer base {
@@ -109,6 +101,8 @@
 
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-heading);
+    font-weight: 400;
+    letter-spacing: -0.02em;
     color: var(--color-navy-900);
     line-height: 1.2;
   }
@@ -248,4 +242,69 @@
   outline: none;
   box-shadow: 0 0 0 2px var(--color-gold-400);
   border-color: transparent;
+}
+
+
+/* ── Redesign · Midnight & Rosewood ─────────────────────────────────── */
+
+@layer components {
+/* Film grain over dark chapters: one shared SVG noise, no images to load */
+.grain {
+  position: relative;
+  isolation: isolate;
+}
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.07;
+  mix-blend-mode: soft-light;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+.grain > :not(.absolute):not(.fixed) {
+  position: relative;
+  z-index: 2;
+}
+
+.display {
+  font-family: var(--font-display);
+  letter-spacing: -0.032em;
+  line-height: 1.02;
+  font-weight: 400;
+}
+
+.text-balance { text-wrap: balance; }
+.text-pretty { text-wrap: pretty; }
+
+/* SplitText line masks: room for descenders under tight display leading */
+.split-line,
+.split-line-mask {
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+}
+
+/* Custom cursor: only on precise pointers, native cursor stays for text fields */
+@media (hover: hover) and (pointer: fine) {
+  html.has-cursor,
+  html.has-cursor a,
+  html.has-cursor button {
+    cursor: none;
+  }
+  html.has-cursor input,
+  html.has-cursor textarea,
+  html.has-cursor select {
+    cursor: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

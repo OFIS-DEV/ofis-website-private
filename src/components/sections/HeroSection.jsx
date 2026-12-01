@@ -8,7 +8,7 @@ export default function HeroSection() {
   return (
     <section className="relative min-h-[90vh] flex items-center bg-navy-900 overflow-hidden">
       {/* Subtle gradient overlay */}
-      <div className="absolute inset-0 bg-linear-to-br from-navy-950 via-navy-900 to-navy-800" />
+      <div className="absolute inset-0 bg-midnight" />
 
       {/* Decorative elements */}
       <div className="absolute top-0 right-0 w-1/2 h-full opacity-5">
@@ -16,14 +16,14 @@ export default function HeroSection() {
         <div className="absolute top-1/3 right-1/3 w-64 h-64 rounded-full border border-white/10" />
       </div>
 
-      <div className="relative max-w-7xl mx-auto px-6 lg:px-8 py-32">
+      <div className="relative max-w-[1320px] mx-auto px-6 sm:px-10 lg:px-14 py-32">
         <div className="max-w-3xl">
           {/* Eyebrow */}
           <motion.span
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="inline-block text-xs font-body font-semibold tracking-[0.25em] uppercase text-gold-400 mb-6"
+            className="inline-block text-[15px] font-semibold text-rosewood mb-6"
           >
             {t("home", "heroEyebrow")}
           </motion.span>

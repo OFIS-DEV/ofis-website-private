@@ -1,0 +1,10 @@
+# Keeps local-only files out of Vercel uploads
+_to_delete
+.env
+.env.*
+.claude
+drafts
+screenshots
+supabase
+node_modules
+dist

@@ -4,6 +4,8 @@ import { useLanguage } from "../context/LanguageContext";
 import Navbar from "../components/layout/Navbar";
 import Footer from "../components/layout/Footer";
 import CookieConsent from "../components/ui/CookieConsent";
+import Cursor from "../components/ui/Cursor";
+import { ScrollTrigger } from "../lib/gsap";
 
 const BASE_TITLE = "Orchestra Private Office";
 
@@ -12,6 +14,9 @@ function ScrollToTop() {
 
   useEffect(() => {
     window.scrollTo(0, 0);
+    // New page, new layout: let ScrollTrigger measure again once it has painted.
+    const id = requestAnimationFrame(() => ScrollTrigger.refresh());
+    return () => cancelAnimationFrame(id);
   }, [pathname]);
 
   return null;
@@ -43,6 +48,7 @@ export default function RootLayout() {
       </main>
       <Footer />
       <CookieConsent />
+      <Cursor />
     </>
   );
 }

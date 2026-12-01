@@ -8,9 +8,8 @@ import useScrollDirection from "../../hooks/useScrollDirection";
 import LanguageToggle from "../ui/LanguageToggle";
 import NavDropdown from "./NavDropdown";
 import MobileMenu from "./MobileMenu";
-import orchestraBlue from "../../assets/images/OrchestraBlue.png";
-import orchestraWhite from "../../assets/images/OrchestraWhite.png";
-import myOrchestraWhite from "../../assets/images/MyOrchestraWhite.png";
+import { Wordmark } from "../brand/Logo";
+import myOrchestraWhite from "../../assets/images/MyOrchestraMidnight.png";
 
 export default function Navbar() {
   const [openDropdown, setOpenDropdown] = useState(null);
@@ -26,7 +25,8 @@ export default function Navbar() {
   const isHidden = scrollDirection === "down" && scrollY > 200;
 
   const isHomePage = location.pathname === "/";
-  const useTransparent = isHomePage && !isScrolled;
+  // Every page opens on a midnight hero, so the bar starts clear everywhere.
+  const useTransparent = !isScrolled;
 
   return (
     <>
@@ -34,20 +34,16 @@ export default function Navbar() {
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
           useTransparent
             ? "bg-transparent"
-            : "bg-white/95 backdrop-blur-md shadow-nav"
+            : "bg-white/90 backdrop-blur-xl shadow-[0_1px_0_rgba(10,24,45,0.08)]"
         }`}
         animate={{ y: isHidden ? -100 : 0 }}
         transition={{ duration: 0.3 }}
       >
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
+        <div className="mx-auto max-w-[1320px] px-6 sm:px-10 lg:px-14">
           <div className="flex items-center justify-between h-20">
             {/* Logo */}
-            <Link to="/" className="flex items-center gap-3">
-              <img
-                src={useTransparent ? orchestraWhite : orchestraBlue}
-                alt="Orchestra"
-                className="h-8 w-auto"
-              />
+            <Link to="/" className="flex items-center gap-3" aria-label="Orchestra, home">
+              <Wordmark className={`h-[22px] w-auto transition-colors duration-300 ${useTransparent ? "text-white" : "text-midnight"}`} />
             </Link>
 
             {/* Desktop Navigation */}
@@ -64,15 +60,11 @@ export default function Navbar() {
                   <Link
                     to={item.path}
                     className={`px-3 py-2 text-sm font-medium tracking-wide xl:whitespace-nowrap transition-colors duration-200 relative group ${
-                      useTransparent
-                        ? "text-white/90 hover:text-white"
-                        : "text-warm-gray-600 hover:text-navy-900"
+                      useTransparent ? "text-white/75 hover:text-white" : "text-warm-gray-600 hover:text-midnight"
                     } ${
                       location.pathname === item.path ||
                       location.pathname.startsWith(item.path + "/")
-                        ? useTransparent
-                          ? "text-white"
-                          : "text-navy-900"
+                        ? useTransparent ? "!text-white" : "!text-midnight"
                         : ""
                     }`}
                   >
@@ -93,7 +85,7 @@ export default function Navbar() {
                       </svg>
                     )}
                     <span
-                      className={`absolute bottom-0 left-3 right-3 h-0.5 bg-gold-700 transition-transform duration-200 origin-left ${
+                      className={`absolute bottom-0 left-3 right-3 h-px ${useTransparent ? "bg-rosewood" : "bg-rosewood-deep"} transition-transform duration-200 origin-left ${
                         location.pathname === item.path ||
                         location.pathname.startsWith(item.path + "/")
                           ? "scale-x-100"
@@ -118,9 +110,7 @@ export default function Navbar() {
                 href={meta.otherSite.url}
                 aria-label={`Orchestra ${meta.otherSite.label}`}
                 className={`group hidden xl:flex items-center gap-1 text-sm font-medium tracking-wide whitespace-nowrap transition-colors duration-200 ${
-                  useTransparent
-                    ? "text-white/90 hover:text-white"
-                    : "text-warm-gray-600 hover:text-navy-900"
+                  useTransparent ? "text-white/75 hover:text-white" : "text-warm-gray-600 hover:text-midnight"
                 }`}
               >
                 {meta.otherSite.navLabel}
@@ -142,7 +132,7 @@ export default function Navbar() {
               <LanguageToggle transparent={useTransparent} />
               <Link
                 to="/myorchestra"
-                className="px-5 py-2.5 bg-gold-700 rounded-md hover:bg-gold-600 transition-colors duration-200 flex items-center"
+                className="px-5 py-2.5 bg-rosewood rounded-full hover:bg-gold-300 transition-colors duration-200 flex items-center"
               >
                 <img
                   src={myOrchestraWhite}
@@ -159,9 +149,7 @@ export default function Navbar() {
               aria-label="Open menu"
             >
               <svg
-                className={`w-6 h-6 ${
-                  useTransparent ? "text-white" : "text-navy-900"
-                }`}
+                className={`w-6 h-6 ${useTransparent ? "text-white" : "text-midnight"}`}
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"

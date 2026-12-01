@@ -14,7 +14,7 @@ export default function StatsBar() {
 
   return (
     <section className="bg-white py-16 lg:py-20 border-b border-warm-gray-100">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
+      <div className="max-w-[1320px] mx-auto px-6 sm:px-10 lg:px-14">
         <AnimatedSection>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12">
             {stats.map((stat, index) => (

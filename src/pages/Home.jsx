@@ -1,34 +1,29 @@
-import PageTransition from "../components/animation/PageTransition";
-import HeroSection from "../components/sections/HeroSection";
-import CategorySection from "../components/sections/CategorySection";
-import StatsBar from "../components/sections/StatsBar";
-import InvestmentPhilosophySection from "../components/sections/InvestmentPhilosophySection";
-import ValueProps from "../components/sections/ValueProps";
-import FeeLogicSection from "../components/sections/FeeLogicSection";
-import FrictionAcknowledgementSection from "../components/sections/FrictionAcknowledgementSection";
-import PillarsCards from "../components/sections/PillarsCards";
-import ProcessSteps from "../components/sections/ProcessSteps";
-import TestimonialsSection from "../components/sections/TestimonialsSection";
-import TrustBadges from "../components/sections/TrustBadges";
-import MobileAppShowcase from "../components/sections/MobileAppShowcase";
-import CTASection from "../components/sections/CTASection";
+import Hero from "../components/home/Hero";
+import Statement from "../components/home/Statement";
+import Principles from "../components/home/Principles";
+import FeeLogic from "../components/home/FeeLogic";
+import Services from "../components/home/Services";
+import Process from "../components/home/Process";
+import Voices from "../components/home/Voices";
+import Place from "../components/home/Place";
+import AppShowcase from "../components/home/AppShowcase";
+import Closing from "../components/home/Closing";
 
+// Redesigned home (Midnight & Rosewood). The previous sections remain in
+// components/sections and are still used by the other pages.
 export default function Home() {
   return (
-    <PageTransition>
-      <HeroSection />
-      <CategorySection />
-      <StatsBar />
-      <InvestmentPhilosophySection />
-      <ValueProps />
-      <FeeLogicSection />
-      <FrictionAcknowledgementSection />
-      <PillarsCards />
-      <ProcessSteps />
-      <TestimonialsSection />
-      <TrustBadges />
-      <MobileAppShowcase />
-      <CTASection />
-    </PageTransition>
+    <>
+      <Hero />
+      <Statement />
+      <Principles />
+      <FeeLogic />
+      <Services />
+      <Process />
+      <Place />
+      <Voices />
+      <AppShowcase />
+      <Closing />
+    </>
   );
 }
