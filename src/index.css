@@ -31,7 +31,7 @@
      navy-*      → midnight scale (900 #0A182D = surfaces, headings)
      gold-*      → rosewood scale (400 #D49A92 = accent on midnight,
                    700 #814942 = accent text and rules on light pages)
-     warm-gray-* → cool graphite neutrals                              */
+     warm-gray-* → warm stone neutrals                                  */
 
   --color-navy-50: #EFF4FA;
   --color-navy-100: #E1E9F3;
@@ -56,21 +56,22 @@
   --color-gold-800: #663934;
   --color-gold-900: #462622;
 
-  --color-cream: #F7F7F8;
-  --color-warm-gray-50: #F3F3F4;
-  --color-warm-gray-100: #E7E8E9;
-  --color-warm-gray-200: #CFD1D3;
-  --color-warm-gray-300: #AFB1B4;
-  --color-warm-gray-400: #8A8C90;
-  --color-warm-gray-500: #696C70;
-  --color-warm-gray-600: #505357;
-  --color-warm-gray-700: #3D4044;
-  --color-warm-gray-800: #2C2E31;
-  --color-warm-gray-900: #1D1E20;
+  --color-cream: #FAF6F1;
+  --color-warm-gray-50: #F5F1EC;
+  --color-warm-gray-100: #EAE4DC;
+  --color-warm-gray-200: #D6CEC4;
+  --color-warm-gray-300: #B8AEA3;
+  --color-warm-gray-400: #94897E;
+  --color-warm-gray-500: #736960;
+  --color-warm-gray-600: #585049;
+  --color-warm-gray-700: #433D38;
+  --color-warm-gray-800: #2F2B27;
+  --color-warm-gray-900: #1F1C1A;
 
   --color-midnight: #0A182D;
   --color-abyss: #040D1C;
-  --color-porcelain: #F3F3F4;
+  --color-porcelain: #F5F0EA;
+  --color-blush: #FBF1EE;
   --color-rosewood: #D49A92;
   --color-rosewood-deep: #814942;
 
@@ -87,6 +88,7 @@
 
 @layer base {
   html {
+    overflow-x: clip;
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -97,9 +99,14 @@
     color: var(--color-warm-gray-800);
     background-color: #ffffff;
     line-height: 1.7;
+    /* Nothing may push the page sideways: slide-in offsets and long words stay inside the viewport,
+       so the menu button is always on screen. `clip` (not `hidden`) keeps sticky positioning working. */
+    overflow-x: clip;
   }
 
   h1, h2, h3, h4, h5, h6 {
+    /* Last resort for long compound words in narrow columns: break rather than run under a neighbour. */
+    overflow-wrap: break-word;
     font-family: var(--font-heading);
     font-weight: 400;
     letter-spacing: -0.02em;
@@ -307,4 +314,109 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+
+/* ── Warmth and hierarchy ────────────────────────────────────────────── */
+
+/* Everything set in rem grows a notch, so running text is easier to read. */
+html { font-size: 106.25%; }
+
+@layer base {
+  /* Three clear levels: large regular headings, semibold sub-headings, regular text. */
+  h3, h4, h5, h6 {
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+}
+
+@layer components {
+  /* Section label: a short rule and a name. Marks where each chapter starts. */
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+  }
+  .eyebrow::before {
+    content: "";
+    width: 28px;
+    height: 1.5px;
+    background: currentColor;
+    flex: none;
+  }
+
+  /* A soft rosewood light on the dark chapters, like lamplight in a dark room. */
+  .warm-glow::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background:
+      radial-gradient(60% 55% at 8% 100%, rgba(212, 154, 146, 0.17), transparent 70%),
+      radial-gradient(40% 40% at 100% 0%, rgba(212, 154, 146, 0.06), transparent 70%);
+  }
+}
+
+/* Closing invitation: warmth sits high in the section so it never ends in a seam at the footer. */
+.warm-glow-high::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(55% 60% at 0% 28%, rgba(212, 154, 146, 0.15), transparent 72%),
+    radial-gradient(38% 40% at 100% 0%, rgba(212, 154, 146, 0.07), transparent 70%);
+}
+.warm-glow-high > * { position: relative; z-index: 1; }
+
+.belief-index.is-active {
+  border-left-color: var(--color-rosewood-deep);
+  color: var(--color-midnight);
+}
+
+/* Client voices: the line on the active card that shows how long it stays. */
+.voice-progress {
+  animation: voice-progress linear both;
+}
+@keyframes voice-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+/* Opening sequence on the home page: the bar waits until the r has taken its place. */
+html.intro-running .site-header {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Home hero atmosphere */
+.hero-light {
+  background:
+    radial-gradient(62% 58% at 0% 100%, rgba(212, 154, 146, 0.30), transparent 72%),
+    radial-gradient(44% 40% at 40% 38%, rgba(64, 98, 144, 0.28), transparent 72%),
+    radial-gradient(38% 34% at 48% 0%, rgba(212, 154, 146, 0.10), transparent 70%);
+  animation: hero-breathe 16s ease-in-out infinite alternate;
+  transform-origin: 20% 100%;
+}
+.hero-rings {
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 10%, transparent 62%);
+  mask-image: radial-gradient(circle at 50% 50%, #000 10%, transparent 62%);
+  animation: hero-rings 26s ease-in-out infinite alternate;
+  transform-origin: 50% 50%;
+}
+@keyframes hero-breathe {
+  from { opacity: 0.8; transform: scale(1); }
+  to { opacity: 1; transform: scale(1.08); }
+}
+@keyframes hero-rings {
+  from { scale: 0.96; }
+  to { scale: 1.06; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-light, .hero-rings { animation: none; }
 }

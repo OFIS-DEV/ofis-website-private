@@ -1295,7 +1295,7 @@ export default function MyOrchestra() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.1 }}
-              className="inline-block text-[15px] font-semibold text-rosewood mb-6"
+              className="eyebrow text-rosewood mb-6"
             >
               {t("myOrchestra", "heroEyebrow")}
             </motion.span>

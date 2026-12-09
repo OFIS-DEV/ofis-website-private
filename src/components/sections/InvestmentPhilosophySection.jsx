@@ -16,7 +16,7 @@ export default function InvestmentPhilosophySection() {
   return (
     <SectionWrapper bg="white" size="lg" id="philosophy">
       <AnimatedSection className="max-w-3xl mx-auto text-center mb-16">
-        <span className="text-[15px] font-semibold text-rosewood-deep">
+        <span className="eyebrow text-rosewood-deep">
           {t("home", "philosophyEyebrow")}
         </span>
         <h2 className="mt-3 text-3xl sm:text-4xl lg:text-5xl font-heading text-navy-900">

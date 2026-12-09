@@ -8,13 +8,14 @@ export default function SectionHeading({
   light = false,
   className = "",
 }) {
-  const alignClass = align === "center" ? "text-center mx-auto" : "text-left";
+  // Left-aligned headings sit directly above their text, so they carry their own space below.
+  const alignClass = align === "center" ? "text-center mx-auto" : "text-left mb-8";
 
   return (
     <AnimatedSection className={`max-w-3xl ${alignClass} ${className}`}>
       {eyebrow && (
         <span
-          className={`text-[15px] font-semibold ${
+          className={`eyebrow ${
             light ? "text-rosewood" : "text-rosewood-deep"
           }`}
         >

@@ -6,7 +6,6 @@ import PageTransition from "../components/animation/PageTransition";
 import AnimatedSection from "../components/animation/AnimatedSection";
 import SectionWrapper from "../components/layout/SectionWrapper";
 import Button from "../components/ui/Button";
-import CTASection from "../components/sections/CTASection";
 import { getSiteMetadata } from "../data/siteMetadata";
 import { submitContactForm } from "../lib/contact";
 import { useLanguage } from "../context/LanguageContext";
@@ -184,7 +183,7 @@ export default function Contact() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="inline-block text-[15px] font-semibold text-rosewood mb-4"
+            className="eyebrow text-rosewood mb-4"
           >
             {t("contact", "heroEyebrow")}
           </motion.span>
@@ -552,11 +551,6 @@ export default function Contact() {
           </AnimatedSection>
         </div>
       </SectionWrapper>
-
-      <CTASection
-        title={t("contact", "ctaTitle")}
-        subtitle={t("contact", "ctaSubtitle")}
-      />
     </PageTransition>
   );
 }

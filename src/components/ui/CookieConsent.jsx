@@ -33,8 +33,19 @@ export default function CookieConsent() {
     try {
       const consent = localStorage.getItem(STORAGE_KEY);
       if (!consent) {
-        const timer = setTimeout(() => setVisible(true), 800);
-        return () => clearTimeout(timer);
+        // Never over the home page opening: wait until the r has taken its place.
+        const show = () => setVisible(true);
+        const timer = setTimeout(() => {
+          if (document.documentElement.classList.contains("intro-running")) {
+            window.addEventListener("orchestra:intro-done", show, { once: true });
+          } else {
+            show();
+          }
+        }, 800);
+        return () => {
+          clearTimeout(timer);
+          window.removeEventListener("orchestra:intro-done", show);
+        };
       }
     } catch {
       // localStorage unavailable

@@ -5,8 +5,10 @@ import { getSiteMetadata } from "../../data/siteMetadata";
 import useGsap from "../../hooks/useGsap";
 import { gsap, SplitText, prefersReducedMotion } from "../../lib/gsap";
 import { Container } from "./Shell";
+import RhythmR from "./RhythmR";
 
-/* The invitation, followed by who keeps watch over Orchestra. */
+/* The one invitation on the page, with "our different sound" drawn beside it in the r,
+   followed by who keeps watch over Orchestra. */
 export default function Closing() {
   const { t, language } = useLanguage();
   const regs = getRegulators(language);
@@ -34,32 +36,41 @@ export default function Closing() {
   }, [language]);
 
   return (
-    <section ref={scope} className="grain relative bg-abyss text-white">
-      <Container className="pb-20 pt-32 lg:pt-44">
-        <h2 data-cta-title className="display max-w-[16ch] text-[clamp(2.8rem,7vw,6.6rem)] text-white">
-          {t("home", "ctaTitle")}
-        </h2>
-        <div className="mt-12 flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
-          <p className="max-w-[44ch] text-[18px] leading-[1.65] text-navy-200">{t("home", "ctaSubtitle")}</p>
-          <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
-            <Link
-              to="/contact"
-              className="inline-flex h-14 items-center rounded-full bg-rosewood px-8 text-[16px] font-semibold text-midnight transition-colors duration-200 hover:bg-gold-300"
-            >
-              {t("home", "ctaButton1")}
-            </Link>
-            <a
-              href={meta.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-[16px] font-semibold text-white underline decoration-rosewood decoration-1 underline-offset-[6px] hover:decoration-2"
-            >
-              {t("home", "ctaButton2")}
-            </a>
+    <div className="bg-blush">
+    <section ref={scope} className="grain warm-glow-high relative overflow-clip rounded-t-[clamp(1.5rem,3vw,2.75rem)] bg-abyss text-white">
+      <Container className="pb-16 pt-28 lg:pt-36">
+        <div className="grid items-end gap-14 lg:grid-cols-12 lg:gap-10">
+          <div className="lg:col-span-7">
+            <p className="eyebrow text-rosewood">
+              {meta.address.street}, {meta.address.city}
+            </p>
+            <h2 data-cta-title className="display mt-6 max-w-[16ch] text-[clamp(2.6rem,5.6vw,5.4rem)] text-white">
+              {t("home", "ctaTitle")}
+            </h2>
+            <p className="mt-10 max-w-[44ch] text-[18px] leading-[1.65] text-navy-200">{t("home", "ctaSubtitle")}</p>
+            <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
+              <Link
+                to="/contact"
+                className="inline-flex h-14 items-center rounded-full bg-rosewood px-8 text-[16px] font-semibold text-midnight transition-colors duration-200 hover:bg-gold-300"
+              >
+                {t("home", "ctaButton1")}
+              </Link>
+              <a
+                href={meta.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[16px] font-semibold text-white underline decoration-rosewood decoration-1 underline-offset-[6px] hover:decoration-2"
+              >
+                {t("home", "ctaButton2")}
+              </a>
+            </div>
           </div>
+          <figure className="mx-auto w-full max-w-[300px] lg:col-span-4 lg:col-start-9 lg:mx-0 lg:max-w-none">
+            <RhythmR className="w-full" />
+          </figure>
         </div>
 
-        <div className="mt-28 border-t border-white/10 pt-10">
+        <div className="mt-20 border-t border-white/10 pt-10">
           <p className="text-[14px] text-navy-300">{t("home", "trustBadgesLabel")}</p>
           <ul className="mt-6 grid grid-cols-2 gap-x-8 gap-y-6 sm:grid-cols-3 lg:grid-cols-5">
             {regs.map((r) => (
@@ -72,5 +83,6 @@ export default function Closing() {
         </div>
       </Container>
     </section>
+    </div>
   );
 }

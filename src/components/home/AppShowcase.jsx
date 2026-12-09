@@ -13,7 +13,6 @@ const PLAY_STORE_URL =
 /* MyOrchestra in the hand. The phone rises against the scroll for a little depth. */
 export default function AppShowcase() {
   const { t, language } = useLanguage();
-  const features = [1, 2, 3].map((n) => t("home", `appFeature${n}`));
 
   const scope = useGsap((root) => {
     if (prefersReducedMotion()) return;
@@ -52,17 +51,9 @@ export default function AppShowcase() {
           </div>
 
           <div className="order-1 lg:order-2 lg:col-span-5 lg:col-start-8">
-            <p className="text-[15px] font-semibold text-rosewood">{t("home", "appEyebrow")}</p>
-            <h2 className="display mt-6 text-[clamp(2.4rem,4.4vw,4.2rem)] text-white">{t("home", "appTitle")}</h2>
+            <p className="eyebrow text-rosewood">{t("home", "appEyebrow")}</p>
+            <h2 className="display mt-6 text-[clamp(2.1rem,3.4vw,3.2rem)] text-white">{t("home", "appTitle")}</h2>
             <p className="mt-8 max-w-[46ch] text-[17px] leading-[1.7] text-navy-200">{t("home", "appDescription")}</p>
-            <ul className="mt-10 space-y-3">
-              {features.map((f) => (
-                <li key={f} className="flex items-baseline gap-4 text-[16px] text-white">
-                  <span aria-hidden="true" className="h-px w-6 shrink-0 translate-y-[-4px] bg-rosewood" />
-                  {f}
-                </li>
-              ))}
-            </ul>
             <div className="mt-12 flex flex-wrap gap-8">
               {stores.map((s) => (
                 <a

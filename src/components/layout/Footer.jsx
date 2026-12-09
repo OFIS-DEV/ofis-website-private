@@ -64,7 +64,7 @@ export default function Footer() {
   return (
     <>
       <footer ref={scope} className="relative overflow-hidden bg-abyss text-white">
-        <div className="mx-auto max-w-[1320px] px-6 pt-20 sm:px-10 lg:px-14 lg:pt-24">
+        <div className="mx-auto max-w-[1320px] px-6 sm:px-10 lg:px-14">
           <div className="grid gap-12 border-t border-white/10 pt-14 sm:grid-cols-2 lg:grid-cols-12 lg:gap-10">
             <div className="lg:col-span-4">
               <p className="max-w-[38ch] text-[15px] leading-[1.7] text-navy-200">{meta.description}</p>
@@ -76,7 +76,7 @@ export default function Footer() {
               </a>
             </div>
 
-            <nav aria-label={t("footer", "quickLinksTitle")} className="lg:col-span-2 lg:col-start-6">
+            <nav aria-label={t("footer", "quickLinksTitle")} className="lg:col-span-2 lg:col-start-5">
               <p className={headClass}>{t("footer", "quickLinksTitle")}</p>
               <ul className="mt-5 space-y-3">
                 {quickLinks.map((link) => (
@@ -104,7 +104,7 @@ export default function Footer() {
               </ul>
             </div>
 
-            <div className="lg:col-span-2">
+            <div className="lg:col-span-3">
               <p className={headClass}>{t("footer", "contactTitle")}</p>
               <address className="mt-5 space-y-3 not-italic text-[15px] leading-[1.7] text-navy-200">
                 <p>
@@ -129,9 +129,6 @@ export default function Footer() {
           <div className="mt-16 flex flex-wrap items-center justify-between gap-4 text-[13px] text-navy-400">
             <p>
               &copy; {new Date().getFullYear()} {meta.fullName}. {t("footer", "allRightsReserved")}
-            </p>
-            <p>
-              {regs.map((r) => r.abbreviation).join(", ")}
             </p>
           </div>
         </div>

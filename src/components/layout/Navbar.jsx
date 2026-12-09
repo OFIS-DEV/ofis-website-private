@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router";
 import { motion, AnimatePresence } from "motion/react";
 import { useLanguage } from "../../context/LanguageContext";
@@ -22,7 +22,29 @@ export default function Navbar() {
   const meta = getSiteMetadata(language);
 
   const isScrolled = scrollY > 20;
-  const isHidden = scrollDirection === "down" && scrollY > 200;
+
+  // The bar tucks away while scrolling down, but comes back whenever it is wanted:
+  // the pointer reaches the top edge of the window, rests on the bar or one of its
+  // menus, or keyboard focus moves into it.
+  const [pointerAtTop, setPointerAtTop] = useState(false);
+  const [engaged, setEngaged] = useState(false);
+  useEffect(() => {
+    const onMove = (e) => {
+      if (e.pointerType !== "mouse") return;
+      // Reveal within 72px of the top; only let go again below 120px, so it does not flicker.
+      setPointerAtTop((was) => (was ? e.clientY < 120 : e.clientY < 72));
+    };
+    const onLeave = () => setPointerAtTop(false);
+    window.addEventListener("pointermove", onMove, { passive: true });
+    document.documentElement.addEventListener("pointerleave", onLeave);
+    return () => {
+      window.removeEventListener("pointermove", onMove);
+      document.documentElement.removeEventListener("pointerleave", onLeave);
+    };
+  }, []);
+
+  const isHidden =
+    scrollDirection === "down" && scrollY > 200 && !pointerAtTop && !engaged && openDropdown === null;
 
   const isHomePage = location.pathname === "/";
   // Every page opens on a midnight hero, so the bar starts clear everywhere.
@@ -31,11 +53,17 @@ export default function Navbar() {
   return (
     <>
       <motion.header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        className={`site-header fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
           useTransparent
             ? "bg-transparent"
             : "bg-white/90 backdrop-blur-xl shadow-[0_1px_0_rgba(10,24,45,0.08)]"
         }`}
+        onPointerEnter={() => setEngaged(true)}
+        onPointerLeave={() => setEngaged(false)}
+        onFocus={() => setEngaged(true)}
+        onBlur={(e) => {
+          if (!e.currentTarget.contains(e.relatedTarget)) setEngaged(false);
+        }}
         animate={{ y: isHidden ? -100 : 0 }}
         transition={{ duration: 0.3 }}
       >
@@ -143,13 +171,19 @@ export default function Navbar() {
             </div>
 
             {/* Mobile hamburger */}
+            {/* A full-size touch target with its own surface, so it reads over the hero artwork. */}
             <button
-              className="lg:hidden p-2"
+              className={`lg:hidden -mr-1.5 inline-flex h-11 w-11 items-center justify-center rounded-full border transition-[background-color,border-color,color,transform] duration-200 ease-out active:scale-[0.96] ${
+                useTransparent
+                  ? "border-white/30 bg-midnight/45 text-white backdrop-blur-md"
+                  : "border-midnight/15 bg-white text-midnight"
+              }`}
               onClick={() => setMobileOpen(true)}
               aria-label="Open menu"
+              aria-expanded={mobileOpen}
             >
               <svg
-                className={`w-6 h-6 ${useTransparent ? "text-white" : "text-midnight"}`}
+                className="h-5 w-5"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"

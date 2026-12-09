@@ -1,3 +1,5 @@
+import Photo from "./Photo";
+import { photos } from "../../data/photos";
 import { useLanguage } from "../../context/LanguageContext";
 import useGsap from "../../hooks/useGsap";
 import { gsap, SplitText, ScrollTrigger, prefersReducedMotion } from "../../lib/gsap";
@@ -34,30 +36,15 @@ export default function Statement() {
     const split = new SplitText(root.querySelectorAll("[data-read]"), { type: "words" });
     const mm = gsap.matchMedia();
 
-    mm.add("(min-width: 1024px)", () => {
-      gsap.set(split.words, { opacity: 0.16 });
-      gsap.timeline({
-        scrollTrigger: {
-          trigger: root,
-          start: "top top",
-          end: "+=170%",
-          pin: true,
-          scrub: 0.6,
-        },
-      })
-        .to(split.words, { opacity: 1, stagger: 0.05, ease: "none" });
-      assemble({ trigger: root, start: "top top", end: "+=150%", scrub: 0.6 });
-    });
-
-    mm.add("(max-width: 1023px)", () => {
-      gsap.set(split.words, { opacity: 0.2 });
+    mm.add("(min-width: 0px)", () => {
+      gsap.set(split.words, { opacity: 0.18 });
       gsap.to(split.words, {
         opacity: 1,
         stagger: 0.05,
         ease: "none",
-        scrollTrigger: { trigger: root, start: "top 70%", end: "bottom 60%", scrub: true },
+        scrollTrigger: { trigger: "[data-read]", start: "top 78%", end: "bottom 45%", scrub: 0.6 },
       });
-      assemble({ trigger: "[data-frag-wrap]", start: "top 85%", end: "top 30%", scrub: 0.6 });
+      assemble({ trigger: "[data-frag-wrap]", start: "top 88%", end: "top 35%", scrub: 0.6 });
     });
 
     ScrollTrigger.refresh();
@@ -68,16 +55,22 @@ export default function Statement() {
   }, [language]);
 
   return (
-    <section ref={scope} className="relative bg-white text-midnight">
-      <Container className="flex min-h-[100svh] flex-col justify-center py-28 lg:py-0">
+    <section ref={scope} className="relative z-10 -mt-10 rounded-t-[clamp(1.5rem,3vw,2.75rem)] bg-white text-midnight">
+      <Container className="py-24 lg:py-36">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-5">
-            <p className="text-[15px] font-semibold text-rosewood-deep">{t("home", "categoryEyebrow")}</p>
-            <h2 className="mt-6 font-heading text-[clamp(2rem,3.6vw,3.25rem)] leading-[1.12] text-midnight text-balance">
+            <p className="eyebrow text-rosewood-deep">{t("home", "categoryEyebrow")}</p>
+            <h2 className="mt-6 display text-[clamp(2.1rem,3.4vw,3.2rem)] text-midnight text-balance">
               {t("home", "categoryTitle")}
             </h2>
-            <div data-frag-wrap className="mt-10 max-w-[420px] lg:mt-14">
-              <Fragments className="w-full overflow-visible" />
+            <div className="relative mt-10 pb-14 pr-6 lg:mt-14">
+              <Photo photo={photos.pier} lang={language} sizes="(min-width: 1024px) 480px, 92vw" />
+              <div
+                data-frag-wrap
+                className="absolute bottom-0 right-0 w-[46%] max-w-[230px] rounded-2xl bg-white p-4 shadow-[0_24px_50px_-28px_rgba(10,24,45,0.45)] ring-1 ring-midnight/[0.06]"
+              >
+                <Fragments className="w-full overflow-visible" />
+              </div>
             </div>
           </div>
           <div className="space-y-8 lg:col-span-6 lg:col-start-7">

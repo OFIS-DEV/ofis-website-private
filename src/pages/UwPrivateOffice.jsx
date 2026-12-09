@@ -1,5 +1,7 @@
+import { photos } from "../data/photos";
 import { Fragment } from "react";
 import { PillarRingsFigure } from "../components/visual/PageVisuals";
+import { PillarRings } from "../components/home/Illustrations";
 import { Monogram } from "../components/brand/Logo";
 import { motion } from "motion/react";
 import PageTransition from "../components/animation/PageTransition";
@@ -13,55 +15,7 @@ import Button from "../components/ui/Button";
 import CTASection from "../components/sections/CTASection";
 import { getPillars } from "../data/pillars";
 import { useLanguage } from "../context/LanguageContext";
-import impactChart from "../assets/images/impact.jpg";
-
-const pillarIcons = {
-  governance: (
-    <svg
-      className="w-8 h-8"
-      fill="none"
-      stroke="currentColor"
-      viewBox="0 0 24 24"
-    >
-      <path
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth={1.5}
-        d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3"
-      />
-    </svg>
-  ),
-  "wealth-management": (
-    <svg
-      className="w-8 h-8"
-      fill="none"
-      stroke="currentColor"
-      viewBox="0 0 24 24"
-    >
-      <path
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth={1.5}
-        d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"
-      />
-    </svg>
-  ),
-  orchestration: (
-    <svg
-      className="w-8 h-8"
-      fill="none"
-      stroke="currentColor"
-      viewBox="0 0 24 24"
-    >
-      <path
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth={1.5}
-        d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"
-      />
-    </svg>
-  ),
-};
+import ImpactChart from "../components/visual/ImpactChart";
 
 export default function UwPrivateOffice() {
   const { language, t } = useLanguage();
@@ -80,7 +34,7 @@ export default function UwPrivateOffice() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="inline-block text-[15px] font-semibold text-rosewood mb-4"
+            className="eyebrow text-rosewood mb-4"
           >
             {t("uwPrivateOffice", "heroEyebrow")}
           </motion.span>
@@ -126,19 +80,23 @@ export default function UwPrivateOffice() {
           <SectionWrapper
             bg={index % 2 === 0 ? "white" : "cream"}
           >
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20">
+            {/* Words and cards are centred on each other, so neither side leaves a hole.
+                The cards sit two abreast; an odd last card takes the full width. */}
+            <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
               <AnimatedSection
                 direction={index % 2 === 0 ? "left" : "right"}
-                className={index % 2 !== 0 ? "lg:order-2" : ""}
+                className={`lg:col-span-5 ${index % 2 !== 0 ? "lg:order-2 lg:pl-6" : "lg:pr-6"}`}
               >
-                <div className="text-gold-700 mb-4">
-                  {pillarIcons[pillar.icon]}
+                <div className="flex items-center gap-4">
+                  <PillarRings active={index} className="w-14 shrink-0" />
+                  <span className="text-[13px] font-semibold tabular-nums text-rosewood-deep">
+                    0{index + 1} <span className="text-warm-gray-400">/ 0{pillars.length}</span>
+                  </span>
                 </div>
-                <h2 className="text-3xl sm:text-4xl font-heading text-navy-900 mb-4">
+                <h2 className="display mt-6 text-[clamp(2rem,2.8vw,2.7rem)] text-midnight">
                   {pillar.title}
                 </h2>
-                <div className="h-0.75 w-10 bg-gold-700 mb-6" />
-                <p className="text-warm-gray-600 leading-relaxed text-lg">
+                <p className="mt-6 max-w-[48ch] text-lg leading-relaxed text-warm-gray-600">
                   {pillar.fullDescription}
                 </p>
               </AnimatedSection>
@@ -146,19 +104,25 @@ export default function UwPrivateOffice() {
               <AnimatedSection
                 direction={index % 2 === 0 ? "right" : "left"}
                 delay={0.15}
-                className={index % 2 !== 0 ? "lg:order-1" : ""}
+                className={`lg:col-span-7 ${index % 2 !== 0 ? "lg:order-1" : ""}`}
               >
-                <StaggerChildren className="space-y-4">
-                  {pillar.features.map((feature) => (
+                <StaggerChildren className="grid gap-4 sm:grid-cols-2">
+                  {pillar.features.map((feature, i) => (
                     <motion.div
                       key={feature.title}
                       variants={staggerItem}
-                      className="bg-white rounded-lg shadow-card p-6"
+                      className={`rounded-2xl p-6 ring-1 ring-midnight/[0.06] ${
+                        index % 2 === 0 ? "bg-cream" : "bg-white"
+                      } ${
+                        pillar.features.length % 2 === 1 && i === pillar.features.length - 1
+                          ? "sm:col-span-2"
+                          : ""
+                      }`}
                     >
-                      <h3 className="text-lg font-heading text-navy-900 mb-2">
+                      <h3 className="text-[17px] leading-snug text-midnight">
                         {feature.title}
                       </h3>
-                      <p className="text-sm text-warm-gray-500 leading-relaxed">
+                      <p className="mt-2 text-[15px] leading-relaxed text-warm-gray-600">
                         {feature.description}
                       </p>
                     </motion.div>
@@ -169,38 +133,15 @@ export default function UwPrivateOffice() {
           </SectionWrapper>
 
           {pillar.id === "vermogensbeheer" && (
-            <SectionWrapper bg="cream" size="sm">
-              <AnimatedSection className="max-w-4xl mx-auto">
-                <img
-                  src={impactChart}
-                  alt="Impactkosten grafiek 1967 – 2026"
-                  className="w-full h-auto rounded-xl shadow-card"
-                />
-              </AnimatedSection>
-            </SectionWrapper>
+            <ImpactChart />
           )}
         </Fragment>
       ))}
 
-      {/* Smooth transition */}
-      <SectionWrapper bg="navy">
-        <AnimatedSection className="text-center max-w-2xl mx-auto">
-          <h2 className="text-3xl sm:text-4xl font-heading text-white mb-6">
-            {t("uwPrivateOffice", "transitionTitle")}
-          </h2>
-          <div className="h-0.75 w-16 bg-gold-700 mx-auto mb-6" />
-          <p className="text-lg text-navy-200 leading-relaxed mb-10">
-            {t("uwPrivateOffice", "transitionDesc")}
-          </p>
-          <Button href="/contact" variant="primary" size="lg">
-            {t("uwPrivateOffice", "transitionButton")}
-          </Button>
-        </AnimatedSection>
-      </SectionWrapper>
-
       <CTASection
-        title={t("uwPrivateOffice", "ctaTitle")}
-        subtitle={t("uwPrivateOffice", "ctaSubtitle")}
+        title={t("uwPrivateOffice", "transitionTitle")}
+        subtitle={t("uwPrivateOffice", "transitionDesc")}
+        photo={photos.lighthouse}
       />
     </PageTransition>
   );

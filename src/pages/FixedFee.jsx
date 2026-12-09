@@ -56,7 +56,7 @@ export default function FixedFee() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="inline-block text-[15px] font-semibold text-rosewood mb-4"
+            className="eyebrow text-rosewood mb-4"
           >
             {t("fixedFee", "eyebrow")}
           </motion.span>
@@ -64,7 +64,7 @@ export default function FixedFee() {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.3, ease: [0.25, 0.1, 0.25, 1] }}
-            className="display text-[clamp(2.6rem,5.2vw,4.8rem)] text-white text-balance max-w-[20ch] mb-6"
+            className="display text-[clamp(1.7rem,8.6vw,2.6rem)] sm:text-[clamp(2.6rem,5.2vw,4.8rem)] text-white text-balance max-w-[20ch] mb-6"
           >
             {t("fixedFee", "heroTitle")}
           </motion.h1>
