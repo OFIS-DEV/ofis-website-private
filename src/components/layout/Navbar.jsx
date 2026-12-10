@@ -8,7 +8,7 @@ import useScrollDirection from "../../hooks/useScrollDirection";
 import LanguageToggle from "../ui/LanguageToggle";
 import NavDropdown from "./NavDropdown";
 import MobileMenu from "./MobileMenu";
-import { Wordmark } from "../brand/Logo";
+import { BrandLockup } from "../brand/Logo";
 import myOrchestraWhite from "../../assets/images/MyOrchestraMidnight.png";
 
 export default function Navbar() {
@@ -69,9 +69,10 @@ export default function Navbar() {
       >
         <div className="mx-auto max-w-[1320px] px-6 sm:px-10 lg:px-14">
           <div className="flex items-center justify-between h-20">
-            {/* Logo */}
-            <Link to="/" className="flex items-center gap-3" aria-label="Orchestra, home">
-              <Wordmark className={`h-[22px] w-auto transition-colors duration-300 ${useTransparent ? "text-white" : "text-midnight"}`} />
+            {/* Logo. Where the margin allows, the 15 and its rule hang out to the left, so
+                the wordmark stays exactly where it stood alone. */}
+            <Link to="/" className="flex items-center min-[1400px]:-ml-[66px]" aria-label="Orchestra, 15 jaar, home">
+              <BrandLockup landing className={`transition-colors duration-300 ${useTransparent ? "text-white" : "text-midnight"}`} />
             </Link>
 
             {/* Desktop Navigation */}
@@ -137,7 +138,7 @@ export default function Navbar() {
               <a
                 href={meta.otherSite.url}
                 aria-label={`Orchestra ${meta.otherSite.label}`}
-                className={`group hidden xl:flex items-center gap-1 text-sm font-medium tracking-wide whitespace-nowrap transition-colors duration-200 ${
+                className={`group hidden min-[1400px]:flex items-center gap-1 text-sm font-medium tracking-wide whitespace-nowrap transition-colors duration-200 ${
                   useTransparent ? "text-white/75 hover:text-white" : "text-warm-gray-600 hover:text-midnight"
                 }`}
               >

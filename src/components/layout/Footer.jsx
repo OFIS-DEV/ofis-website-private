@@ -4,7 +4,7 @@ import { useLanguage } from "../../context/LanguageContext";
 import { getSiteMetadata } from "../../data/siteMetadata";
 import { getRegulators } from "../../data/regulators";
 import PdfModal from "../ui/PdfModal";
-import { Wordmark } from "../brand/Logo";
+import { Logo } from "../brand/Logo";
 import useGsap from "../../hooks/useGsap";
 import { gsap, prefersReducedMotion } from "../../lib/gsap";
 
@@ -133,9 +133,10 @@ export default function Footer() {
           </div>
         </div>
 
-        <div aria-hidden="true" className="mt-10 overflow-hidden px-6 sm:px-10 lg:px-14">
+        {/* The line under the wordmark has descenders: keep them off the edge of the page. */}
+        <div aria-hidden="true" className="mt-10 overflow-hidden px-6 pb-5 sm:px-10 sm:pb-8 lg:px-14">
           <div data-footer-mark className="mx-auto max-w-[1320px]">
-            <Wordmark className="h-auto w-full text-navy-800" title="" />
+            <Logo className="h-auto w-full text-navy-800" title="" />
           </div>
         </div>
       </footer>

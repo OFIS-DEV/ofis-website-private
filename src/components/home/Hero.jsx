@@ -1,31 +1,72 @@
+import { createPortal } from "react-dom";
 import { getTeam } from "../../data/team";
 import { Link } from "react-router";
 import { useLanguage } from "../../context/LanguageContext";
 import useGsap from "../../hooks/useGsap";
 import { gsap, SplitText, prefersReducedMotion } from "../../lib/gsap";
-import { MONOGRAM_PATH } from "../brand/Logo";
+import { MONOGRAM_PATH, AnniversaryMark, Logo } from "../brand/Logo";
 import { MONOGRAM_VIEWBOX } from "../brand/logoPaths";
+import { ANNIVERSARY_VIEW } from "../brand/anniversaryPaths";
 import { Container } from "./Shell";
 
 /*
  * Opening screen. One orchestrated sequence:
- *   1. on the first visit of a page load the mirrored r is the loading screen: it is drawn
- *      small in the middle of an otherwise empty midnight stage, fills, then grows and
- *      travels to its place at the right edge. Any click, key or scroll hurries it along.
- *      On later visits (coming back from another page) it is simply drawn in place.
+ *   1. on the first visit of a page load the loading screen is the anniversary lockup with
+ *      the mirrored r to its right, in the middle of an otherwise empty midnight stage:
+ *      "15 jaar", the rosewood rule and the logo, laid out as on the artwork, then the r
+ *      at the height of the numerals. A rosewood line draws the numerals and the r, the
+ *      rule opens and the logo is uncovered from it. Then they part: the lockup shrinks and
+ *      flies to the bar, each part landing exactly on its counterpart there, while the r
+ *      grows and travels to its place at the right edge.
+ *      Any click, key or scroll hurries it along.
  *   2. the headline rises line by line out of a mask
  *   3. supporting copy, actions and facts settle in
+ * On later visits (coming back from another page) the r is simply drawn in place.
  * On scroll the r drifts up and turns slightly while the copy recedes.
- *
- * Legibility: once in place the r is veiled towards its left side, where the copy runs,
- * and its outline is turned down, so no line or hard edge cuts through the text.
  */
 // In the monogram's own units (78 tall): about 1.5px at the size it is drawn.
 const OUTLINE_WIDTH = 0.12;
 // The veil mask covers the glyph plus a margin, so the outline is never clipped.
 const [VB_X, VB_Y, VB_W, VB_H] = MONOGRAM_VIEWBOX.split(" ").map(Number);
-// The staged opening plays once per page load, not on every return to the home page.
-let openingPlayed = false;
+// The anniversary lockup as it stands on the artwork (FINAAL, A3 liggend), in the artwork's
+// px: where each part sits, and the span the lockup is centred on.
+const ART = {
+  mark: ANNIVERSARY_VIEW,
+  rule: [792, 445, 6, 248],
+  logo: [907.4, 471, 740.4, 192.4],
+  left: 124.3,
+  right: 1647,
+  middle: 499,
+  height: 614, // of the numerals
+};
+// The loading screen, in px at full size: the lockup, a gap, the r. It shrinks to fit a phone.
+const STAGE = { lockup: 560, gap: 64 };
+// The line that draws the numerals, in px on screen.
+const MARK_OUTLINE_PX = 1.5;
+// The staged opening plays once per visit: only when the visitor lands on the home page
+// itself, and not again in the same tab after a refresh, a step back or a return to home.
+const OPENING_KEY = "orchestra:opening-played";
+const landedOnHome = () => {
+  const [entry] = performance.getEntriesByType("navigation");
+  if (!entry) return true;
+  return entry.type === "navigate" && new URL(entry.name).pathname === "/";
+};
+const openingSeen = () => {
+  try {
+    return sessionStorage.getItem(OPENING_KEY) === "1";
+  } catch {
+    return false; // storage blocked: fall back to once per page load
+  }
+};
+const markOpeningSeen = () => {
+  openingPlayed = true;
+  try {
+    sessionStorage.setItem(OPENING_KEY, "1");
+  } catch {
+    // storage blocked: the flag above still holds until the next page load
+  }
+};
+let openingPlayed = !landedOnHome() || openingSeen();
 
 export default function Hero() {
   const { t, language } = useLanguage();
@@ -55,6 +96,9 @@ export default function Hero() {
       ? { veil: 0.05, outline: 0, body: 0.5 }
       : { veil: 0.12, outline: 0.5, body: 1 };
     const body = root.querySelector("[data-r-body]");
+    // The opening's lockup lives outside the hero, over the bar; the bar's own is where it lands.
+    const flyer = document.querySelector("[data-anniversary-flyer]");
+    const slot = document.querySelector("[data-anniversary-slot]");
 
     if (prefersReducedMotion()) {
       gsap.set(fill, { opacity: 1 });
@@ -71,11 +115,12 @@ export default function Hero() {
       linesClass: "split-line",
     });
 
-    const staged = !openingPlayed && window.scrollY < 40;
+    const staged = !openingPlayed && window.scrollY < 40 && flyer && slot;
     const tl = gsap.timeline({ defaults: { ease: "expo.out" } });
     tl.set(outline, { strokeDasharray: length, strokeDashoffset: length });
 
     let copyAt = 0.5; // when the headline starts to rise
+    let landLockup = null; // set while the lockup is on its way to the bar
     const finishOpening = () => {
       html.classList.remove("intro-running");
       window.dispatchEvent(new Event("orchestra:intro-done"));
@@ -84,22 +129,88 @@ export default function Hero() {
     const hurryOn = ["pointerdown", "keydown", "wheel", "touchstart"];
 
     if (staged) {
-      // Measure the r at rest, then start it small and centred in the window.
-      const box = stage.getBoundingClientRect();
-      const scale = Math.min(window.innerHeight * 0.26, 240) / box.height;
-      const x = window.innerWidth / 2 - (box.left + box.width / 2);
-      const y = window.innerHeight / 2 - (box.top + box.height / 2);
       html.classList.add("intro-running");
       hurryOn.forEach((type) => window.addEventListener(type, hurry, { passive: true, once: true }));
+      tl.addLabel("travel", 2.1);
 
-      tl.set(stage, { x, y, scale, transformOrigin: "50% 50%" })
-        // Keep the line about 1.5px on screen while the glyph is small.
-        .set(outline, { attr: { "stroke-width": OUTLINE_WIDTH / scale } })
+      // The lockup at artwork proportions and the r at the height of its numerals, side by
+      // side and centred in the window.
+      const box = stage.getBoundingClientRect(); // the r at rest
+      const rFull = ((ART.height * STAGE.lockup) / (ART.right - ART.left)) * (VB_W / VB_H);
+      const full = STAGE.lockup + STAGE.gap + rFull;
+      const fit = Math.min(1, (window.innerWidth * 0.88) / full);
+      const s = (STAGE.lockup * fit) / (ART.right - ART.left); // px per artwork px
+      const left = (window.innerWidth - full * fit) / 2;
+      const x0 = left - ART.left * s;
+      const y0 = window.innerHeight / 2 - ART.middle * s;
+      const scale = (ART.height * s) / box.height;
+      const x = left + (full - rFull / 2) * fit - (box.left + box.width / 2);
+      const y = window.innerHeight / 2 - (box.top + box.height / 2);
+      // Each part is laid out at the size of its counterpart in the bar, then stretched and
+      // moved to its place on the artwork. Flying home is letting go of both.
+      const place = (name) => {
+        const el = flyer.querySelector(`[data-lockup="${name}"]`);
+        const home = slot.querySelector(`[data-lockup="${name}"]`).getBoundingClientRect();
+        const [ax, ay, aw, ah] = ART[name];
+        tl.set(
+          el,
+          {
+            width: home.width,
+            height: home.height,
+            x: x0 + ax * s,
+            y: y0 + ay * s,
+            scaleX: (aw * s) / home.width,
+            scaleY: (ah * s) / home.height,
+            transformOrigin: "0 0",
+          },
+          0
+        ).to(el, { x: home.left, y: home.top, scaleX: 1, scaleY: 1, duration: 1.5, ease: "expo.inOut" }, "travel");
+        return el;
+      };
+      const mark = place("mark");
+      const rule = place("rule");
+      const logo = place("logo");
+      const markOutline = mark.querySelectorAll("[data-mark-outline]");
+      const markFill = mark.querySelectorAll("[data-mark-fill]");
+      const markWord = mark.querySelector("[data-mark-word]");
+      const markRule = mark.querySelector("[data-mark-rule]");
+      const own = (i, el) => el.getTotalLength();
+      landLockup = () => {
+        gsap.set(slot, { clearProps: "opacity" });
+        gsap.set(flyer, { autoAlpha: 0 });
+        landLockup = null;
+      };
+
+      tl.set(slot, { opacity: 0 }, 0)
+        .set(flyer, { autoAlpha: 1 }, 0)
+        .set(markOutline, { attr: { "stroke-width": MARK_OUTLINE_PX / s }, strokeDasharray: own, strokeDashoffset: own }, 0)
+        .set(markRule, { strokeDasharray: own, strokeDashoffset: own }, 0)
+        .set(markWord, { y: 14 }, 0)
+        .set(rule, { clipPath: "inset(50% 0% 50% 0%)" }, 0)
+        .set(logo, { clipPath: "inset(0% 100% 0% 0%)" }, 0)
         // StrictMode mounts twice in development; only count an opening that really ran.
-        .call(() => { openingPlayed = true; }, null, 0.3)
-        .to(outline, { strokeDashoffset: 0, duration: 1.25, ease: "power2.inOut" }, 0.15)
-        .to(fill, { opacity: 1, duration: 0.8, ease: "power1.out" }, 0.95)
-        .addLabel("travel", 1.5)
+        .call(markOpeningSeen, null, 0.3)
+        // Numerals: line, fill, "jaar", its rule.
+        .to(markOutline, { strokeDashoffset: 0, duration: 1.05, ease: "power2.inOut", stagger: 0.14 }, 0.15)
+        .to(markFill, { opacity: 1, duration: 0.7, ease: "power1.out", stagger: 0.14 }, 0.75)
+        .to(markWord, { opacity: 1, y: 0, duration: 0.7 }, 1)
+        // A round-capped line of no length still shows as a dot: the rule appears as it starts.
+        .set(markRule, { opacity: 1 }, 1.2)
+        .to(markRule, { strokeDashoffset: 0, duration: 0.6 }, 1.2)
+        // The upright rule opens from its middle; the logo is uncovered from it.
+        .to(rule, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.7 }, 0.85)
+        .to(logo, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.95 }, 1)
+        // On the way to the bar the drawing line lets go.
+        .to(markOutline, { opacity: 0, duration: 0.9, ease: "power1.out" }, "travel+=0.3")
+        .call(finishOpening, null, "travel+=0.8")
+        .call(() => landLockup?.(), null, "travel+=1.5");
+
+      // The r: drawn small beside the lockup, then it grows and travels to the right edge.
+      tl.set(stage, { x, y, scale, transformOrigin: "50% 50%" }, 0)
+        // Keep the line about 1.5px on screen while the glyph is small.
+        .set(outline, { attr: { "stroke-width": OUTLINE_WIDTH / scale } }, 0)
+        .to(outline, { strokeDashoffset: 0, duration: 1.25, ease: "power2.inOut" }, 0.6)
+        .to(fill, { opacity: 1, duration: 0.8, ease: "power1.out" }, 1.35)
         .to(stage, { x: 0, y: 0, scale: 1, duration: 1.5, ease: "expo.inOut" }, "travel")
         .to(
           outline,
@@ -107,11 +218,11 @@ export default function Hero() {
           "travel"
         )
         .to(body, { opacity: settle.body, duration: 1, ease: "power2.inOut" }, "travel+=0.45")
-        .to(veil, { attr: { "stop-opacity": settle.veil }, duration: 1, ease: "power2.inOut" }, "travel+=0.45")
-        .call(finishOpening, null, "travel+=0.8");
-      copyAt = 2.25;
+        .to(veil, { attr: { "stop-opacity": settle.veil }, duration: 1, ease: "power2.inOut" }, "travel+=0.45");
+      copyAt = 2.85;
     } else {
-      openingPlayed = true;
+      markOpeningSeen();
+      // The r is drawn in its place.
       gsap.set(veil, { attr: { "stop-opacity": settle.veil } });
       gsap.set(body, { opacity: settle.body });
       tl.to(outline, { strokeDashoffset: 0, duration: 2.2, ease: "power2.inOut" })
@@ -149,6 +260,7 @@ export default function Hero() {
 
     return () => {
       root.removeEventListener("pointermove", onMove);
+      landLockup?.();
       hurryOn.forEach((type) => window.removeEventListener(type, hurry));
       if (html.classList.contains("intro-running")) finishOpening();
       split.revert();
@@ -190,7 +302,7 @@ export default function Hero() {
         className="pointer-events-none absolute -bottom-[24vh] right-[-40vw] h-[106vh] sm:right-[-12vw] lg:right-[-5vw]"
       >
         {/* Three layers, one job each: the wrap leans to the pointer, the stage carries the
-            opening move from the centre of the window, the svg drifts with the scroll. */}
+            opening move from the middle of the window, the svg drifts with the scroll. */}
         <div data-r-stage className="h-full">
           <svg
             data-r
@@ -242,7 +354,21 @@ export default function Hero() {
           </svg>
         </div>
       </div>
-
+      {/* The lockup of the opening. It lives on the page itself, above the bar, so nothing
+          in the hero clips or moves it. Hidden unless the staged opening runs. */}
+      {createPortal(
+        <div
+          data-anniversary-flyer
+          aria-hidden="true"
+          className="pointer-events-none fixed inset-0 z-[60] text-white"
+          style={{ visibility: "hidden" }}
+        >
+          <AnniversaryMark outline data-lockup="mark" className="absolute left-0 top-0" />
+          <span data-lockup="rule" className="absolute left-0 top-0 bg-rosewood" />
+          <Logo data-lockup="logo" title="" className="absolute left-0 top-0" />
+        </div>,
+        document.body
+      )}
 
       <Container className="relative flex min-h-[100svh] flex-col justify-end pb-10 pt-32 lg:pb-12">
         <div data-hero-copy className="max-w-[1120px]">

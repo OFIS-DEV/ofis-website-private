@@ -5,7 +5,7 @@ import { useLanguage } from "../../context/LanguageContext";
 import { getNavigation } from "../../data/navigation";
 import { getSiteMetadata } from "../../data/siteMetadata";
 import LanguageToggle from "../ui/LanguageToggle";
-import { Wordmark } from "../brand/Logo";
+import { Logo } from "../brand/Logo";
 import myOrchestraWhite from "../../assets/images/MyOrchestraMidnight.png";
 
 export default function MobileMenu({ open, onClose }) {
@@ -43,7 +43,7 @@ export default function MobileMenu({ open, onClose }) {
           >
             {/* Close button */}
             <div className="flex items-center justify-between p-6">
-              <Wordmark className="h-[20px] w-auto text-white" />
+              <Logo className="h-[34px] w-auto text-white" />
               <div className="flex items-center gap-3">
                 <LanguageToggle transparent />
                 <button
