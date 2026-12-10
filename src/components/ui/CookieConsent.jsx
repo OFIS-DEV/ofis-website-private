@@ -33,8 +33,19 @@ export default function CookieConsent() {
     try {
       const consent = localStorage.getItem(STORAGE_KEY);
       if (!consent) {
-        const timer = setTimeout(() => setVisible(true), 800);
-        return () => clearTimeout(timer);
+        // Never over the home page opening: wait until the r has taken its place.
+        const show = () => setVisible(true);
+        const timer = setTimeout(() => {
+          if (document.documentElement.classList.contains("intro-running")) {
+            window.addEventListener("orchestra:intro-done", show, { once: true });
+          } else {
+            show();
+          }
+        }, 800);
+        return () => {
+          clearTimeout(timer);
+          window.removeEventListener("orchestra:intro-done", show);
+        };
       }
     } catch {
       // localStorage unavailable
@@ -60,10 +71,10 @@ export default function CookieConsent() {
           transition={{ duration: 0.5, ease: [0.25, 0.1, 0.25, 1] }}
           className="fixed bottom-0 left-0 right-0 z-[60] p-4 sm:p-6"
         >
-          <div className="max-w-4xl mx-auto bg-navy-900/95 backdrop-blur-md rounded-2xl shadow-[0_-4px_40px_rgba(0,0,0,0.3)] border border-navy-700/50 relative overflow-hidden">
+          <div className="max-w-3xl mx-auto bg-navy-900/95 backdrop-blur-md rounded-2xl shadow-[0_-4px_40px_rgba(0,0,0,0.3)] border border-navy-700/50 relative overflow-hidden">
             {/* Pulsing gold glow bar */}
             <motion.div
-              className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-gold-500 to-transparent"
+              className="absolute top-0 left-0 right-0 hidden"
               animate={{ opacity: [0.3, 1, 0.3], scaleX: [0.5, 1, 0.5] }}
               transition={{
                 duration: 2.5,
@@ -103,19 +114,19 @@ export default function CookieConsent() {
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pl-0 sm:pl-12">
                 <button
                   onClick={() => handleConsent("all")}
-                  className="px-6 py-2.5 text-xs font-semibold tracking-wider uppercase bg-gold-700 text-white rounded-lg hover:bg-gold-600 transition-all duration-200 cursor-pointer shadow-sm hover:shadow-md"
+                  className="px-6 py-2.5 text-[14px] font-semibold bg-gold-400 text-navy-900 rounded-full hover:bg-gold-300 transition-all duration-200 cursor-pointer shadow-sm hover:shadow-md"
                 >
                   {t("cookieConsent", "acceptAll")}
                 </button>
                 <button
                   onClick={() => handleConsent("necessary")}
-                  className="px-6 py-2.5 text-xs font-semibold tracking-wider uppercase bg-white/5 text-white border border-white/20 rounded-lg hover:bg-white/10 hover:border-white/30 transition-all duration-200 cursor-pointer"
+                  className="px-6 py-2.5 text-[14px] font-semibold bg-white/5 text-white border border-white/20 rounded-full hover:bg-white/10 hover:border-white/30 transition-all duration-200 cursor-pointer"
                 >
                   {t("cookieConsent", "acceptNecessary")}
                 </button>
                 <button
                   onClick={() => handleConsent("rejected")}
-                  className="px-4 py-2.5 text-xs font-semibold tracking-wider uppercase text-navy-400 hover:text-white transition-colors duration-200 cursor-pointer"
+                  className="px-4 py-2.5 text-[14px] font-semibold text-navy-400 hover:text-white transition-colors duration-200 cursor-pointer"
                 >
                   {t("cookieConsent", "reject")}
                 </button>

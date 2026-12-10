@@ -9,7 +9,7 @@ export default function FrictionAcknowledgementSection() {
     <SectionWrapper bg="navy" size="md">
       <div className="max-w-2xl mx-auto">
         <AnimatedSection>
-          <span className="text-xs font-body font-semibold tracking-[0.2em] uppercase text-gold-400">
+          <span className="eyebrow text-rosewood">
             {t("home", "frictionEyebrow")}
           </span>
           <h3 className="mt-3 text-2xl sm:text-3xl font-heading text-white leading-snug">

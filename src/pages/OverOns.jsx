@@ -1,4 +1,5 @@
 import { motion } from "motion/react";
+import { Monogram } from "../components/brand/Logo";
 import PageTransition from "../components/animation/PageTransition";
 import AnimatedSection from "../components/animation/AnimatedSection";
 import SectionWrapper from "../components/layout/SectionWrapper";
@@ -6,6 +7,8 @@ import SectionHeading from "../components/ui/SectionHeading";
 import StaggerChildren, {
   staggerItem,
 } from "../components/animation/StaggerChildren";
+import Photo from "../components/home/Photo";
+import { photos } from "../data/photos";
 import CTASection from "../components/sections/CTASection";
 import { getTeam } from "../data/team";
 import { getRegulators } from "../data/regulators";
@@ -20,16 +23,16 @@ export default function OverOns() {
     <PageTransition>
       {/* Hero */}
       <section className="relative bg-navy-900 overflow-hidden">
-        <div className="absolute inset-0 bg-linear-to-br from-navy-950 via-navy-900 to-navy-800" />
-        <div className="absolute top-0 right-0 w-1/2 h-full opacity-5">
-          <div className="absolute top-1/4 right-1/4 w-96 h-96 rounded-full border border-white/20" />
+        <div className="absolute inset-0 bg-midnight" />
+        <div aria-hidden="true" className="pointer-events-none absolute -bottom-[28%] right-[-22%] h-[105%] text-navy-800/70 sm:right-[5%]">
+          <Monogram className="h-full w-auto" />
         </div>
-        <div className="relative max-w-7xl mx-auto px-6 lg:px-8 pt-40 pb-20">
+        <div className="relative max-w-[1320px] mx-auto px-6 sm:px-10 lg:px-14 pt-40 pb-20">
           <motion.span
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="inline-block text-xs font-body font-semibold tracking-[0.25em] uppercase text-gold-400 mb-4"
+            className="eyebrow text-rosewood mb-4"
           >
             {t("overOns", "heroEyebrow")}
           </motion.span>
@@ -41,7 +44,7 @@ export default function OverOns() {
               delay: 0.3,
               ease: [0.25, 0.1, 0.25, 1],
             }}
-            className="text-4xl sm:text-5xl lg:text-6xl font-heading text-white leading-[1.1] mb-6"
+            className="display text-[clamp(2.6rem,5.2vw,4.8rem)] text-white text-balance max-w-[20ch] mb-6"
           >
             {t("overOns", "heroTitle")}
           </motion.h1>
@@ -57,52 +60,54 @@ export default function OverOns() {
       </section>
 
       {/* Story */}
-      <SectionWrapper bg="cream" size="lg">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20">
-          <AnimatedSection direction="left">
+      {/* One composition that fits a screen: the story and the two-line philosophy on the
+          left, the photograph on the right with the team figure laid over its corner. */}
+      <SectionWrapper bg="cream" size="md" className="lg:!py-20">
+        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
+          <AnimatedSection direction="left" className="lg:col-span-5">
             <SectionHeading
               eyebrow={t("overOns", "storyEyebrow")}
               title={t("overOns", "storyTitle")}
               align="left"
             />
-            <div className="space-y-6 text-warm-gray-600 leading-relaxed">
+            <div className="space-y-4 text-[16px] leading-[1.7] text-warm-gray-600">
               <p>{t("overOns", "storyP1")}</p>
               <p>{t("overOns", "storyP2")}</p>
               <p>{t("overOns", "storyP3")}</p>
             </div>
+            <div className="mt-8 border-t border-midnight/10 pt-6">
+              <h3 className="text-[14px] font-semibold text-rosewood-deep">
+                {t("overOns", "philosophyTitle")}
+              </h3>
+              <ul className="mt-4 grid gap-x-8 gap-y-3 sm:grid-cols-2">
+                {["philosophy1", "philosophy2"].map((key) => (
+                  <li key={key} className="flex gap-3">
+                    <span aria-hidden="true" className="w-0.5 shrink-0 rounded-full bg-rosewood-deep" />
+                    <p className="text-[17px] italic leading-snug text-midnight">{t("overOns", key)}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </AnimatedSection>
 
-          <AnimatedSection direction="right" delay={0.15}>
-            <div className="space-y-6">
-              <div className="bg-white rounded-lg shadow-card p-8">
-                <h3 className="text-lg font-heading text-navy-900 mb-4">
-                  {t("overOns", "philosophyTitle")}
-                </h3>
-                <div className="h-0.75 w-10 bg-gold-700 mb-6" />
-                <div className="space-y-4">
-                  <div className="flex gap-3">
-                    <div className="shrink-0 w-1 bg-gold-700 rounded-full" />
-                    <p className="text-warm-gray-600 italic">
-                      {t("overOns", "philosophy1")}
-                    </p>
-                  </div>
-                  <div className="flex gap-3">
-                    <div className="shrink-0 w-1 bg-gold-700 rounded-full" />
-                    <p className="text-warm-gray-600 italic">
-                      {t("overOns", "philosophy2")}
-                    </p>
-                  </div>
-                </div>
+          <AnimatedSection direction="right" delay={0.15} className="lg:col-span-6 lg:col-start-7">
+            <div className="relative sm:pb-12 sm:pl-12">
+              <div className="aspect-[4/3] overflow-hidden rounded-2xl bg-warm-gray-200 lg:aspect-[5/4]">
+                <img
+                  src={photos.pelicans.src(1400)}
+                  alt={photos.pelicans.alt[language] || photos.pelicans.alt.nl}
+                  loading="lazy"
+                  decoding="async"
+                  className="block h-full w-full object-cover"
+                  style={{ filter: "saturate(0.88) contrast(1.02)" }}
+                />
               </div>
-
-              <div className="bg-navy-900 rounded-lg p-8">
-                <div className="text-gold-400 text-5xl font-heading mb-2">
-                  25+
-                </div>
-                <p className="text-white font-heading text-lg mb-2">
+              <div className="relative mx-4 -mt-10 rounded-2xl bg-midnight p-6 shadow-[0_30px_60px_-30px_rgba(10,24,45,0.7)] sm:absolute sm:bottom-0 sm:left-0 sm:mx-0 sm:mt-0 sm:w-[19rem]">
+                <p className="display text-[44px] text-rosewood">25+</p>
+                <p className="mt-2 text-[17px] font-semibold text-white">
                   {t("overOns", "specialistsLabel")}
                 </p>
-                <p className="text-navy-300 text-sm leading-relaxed">
+                <p className="mt-2 text-[14px] leading-relaxed text-navy-300">
                   {t("overOns", "specialistsDesc")}
                 </p>
               </div>
@@ -122,16 +127,17 @@ export default function OverOns() {
           />
         </AnimatedSection>
         <AnimatedSection>
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-6">
             {regulators.map((reg) => (
               <div
                 key={reg.abbreviation}
-                className="bg-cream rounded-lg p-6 text-center"
+                className="bg-cream rounded-lg px-3 py-5 text-center sm:p-6"
               >
                 <div className="text-2xl font-heading text-navy-900 mb-2">
                   {reg.abbreviation}
                 </div>
-                <p className="text-xs text-warm-gray-500">{reg.description}</p>
+                {/* Long compounds ("gegevensbescherming") hyphenate instead of leaving the card. */}
+                <p className="text-xs text-warm-gray-500 hyphens-auto [overflow-wrap:anywhere]">{reg.description}</p>
               </div>
             ))}
           </div>

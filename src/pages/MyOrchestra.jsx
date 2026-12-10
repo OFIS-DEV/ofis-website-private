@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Monogram } from "../components/brand/Logo";
 import { motion, AnimatePresence } from "motion/react";
 import PageTransition from "../components/animation/PageTransition";
 import AnimatedSection from "../components/animation/AnimatedSection";
@@ -216,7 +217,7 @@ function MonthlyBarChart({ months, giften, leningen, title, subtitle }) {
         </div>
         <svg viewBox="0 0 480 160" className="w-full h-40" preserveAspectRatio="xMidYMid meet">
           {[0, 0.25, 0.5, 0.75, 1].map((pct) => (
-            <line key={pct} x1="20" y1={barH * (1 - pct) + 10} x2="476" y2={barH * (1 - pct) + 10} stroke="#E4E4DE" strokeWidth="0.5" />
+            <line key={pct} x1="20" y1={barH * (1 - pct) + 10} x2="476" y2={barH * (1 - pct) + 10} stroke="#CFD1D3" strokeWidth="0.5" />
           ))}
           {months.map((month, i) => {
             const gH = (giften[i] / maxVal) * barH;
@@ -224,9 +225,9 @@ function MonthlyBarChart({ months, giften, leningen, title, subtitle }) {
             const x = 20 + i * 38;
             return (
               <g key={month}>
-                <rect x={x} y={barH - gH + 10} width={14} height={Math.max(gH, 0)} fill="#0B2A48" rx={2} />
-                <rect x={x + 16} y={barH - lH + 10} width={14} height={Math.max(lH, 0)} fill="#AA8C2B" rx={2} />
-                <text x={x + 15} y={155} textAnchor="middle" fontSize="8" fill="#A8A89E">{month}</text>
+                <rect x={x} y={barH - gH + 10} width={14} height={Math.max(gH, 0)} fill="#0A182D" rx={2} />
+                <rect x={x + 16} y={barH - lH + 10} width={14} height={Math.max(lH, 0)} fill="#814942" rx={2} />
+                <text x={x + 15} y={155} textAnchor="middle" fontSize="8" fill="#8A8C90">{month}</text>
               </g>
             );
           })}
@@ -858,8 +859,8 @@ function DonatiesContent({ t }) {
           {[0, 0.25, 0.5, 0.75, 1].map((pct) => (
             <line key={pct} x1="0" y1={chartH * (1 - pct)} x2={chartW} y2={chartH * (1 - pct)} stroke="#e5e5e5" strokeWidth="0.2" />
           ))}
-          <polygon points={areaPoints} fill="rgba(11, 42, 72, 0.1)" />
-          <polyline points={points} fill="none" stroke="#0B2A48" strokeWidth="0.6" />
+          <polygon points={areaPoints} fill="rgba(10, 24, 45, 0.1)" />
+          <polyline points={points} fill="none" stroke="#0A182D" strokeWidth="0.6" />
         </svg>
         <div className="flex justify-between text-[9px] text-warm-gray-400 mt-1 px-1">
           {["0", "2", "4", "6", "8", "10", "12"].map((m) => <span key={m}>{m}</span>)}
@@ -1282,19 +1283,19 @@ export default function MyOrchestra() {
     <PageTransition>
       {/* Hero */}
       <section className="relative min-h-[45vh] flex items-center bg-navy-900 overflow-hidden">
-        <div className="absolute inset-0 bg-linear-to-br from-navy-950 via-navy-900 to-navy-800" />
-        <div className="absolute top-0 right-0 w-1/2 h-full opacity-5">
-          <div className="absolute top-1/4 right-1/4 w-96 h-96 rounded-full border border-white/20" />
-          <div className="absolute top-1/3 right-1/3 w-64 h-64 rounded-full border border-white/10" />
+        <div className="absolute inset-0 bg-midnight" />
+        <div aria-hidden="true" className="pointer-events-none absolute -bottom-[28%] right-[-22%] h-[105%] text-navy-800/70 sm:right-[5%]">
+          <Monogram className="h-full w-auto" />
+          
         </div>
 
-        <div className="relative max-w-7xl mx-auto px-6 lg:px-8 pt-32 pb-20">
+        <div className="relative max-w-[1320px] mx-auto px-6 sm:px-10 lg:px-14 pt-32 pb-20">
           <div className="max-w-3xl">
             <motion.span
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.1 }}
-              className="inline-block text-xs font-body font-semibold tracking-[0.25em] uppercase text-gold-400 mb-6"
+              className="eyebrow text-rosewood mb-6"
             >
               {t("myOrchestra", "heroEyebrow")}
             </motion.span>
@@ -1302,7 +1303,7 @@ export default function MyOrchestra() {
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.2, ease: [0.25, 0.1, 0.25, 1] }}
-              className="text-4xl sm:text-5xl lg:text-6xl font-heading text-white leading-[1.1] mb-6"
+              className="display text-[clamp(2.6rem,5.2vw,4.8rem)] text-white text-balance max-w-[20ch] mb-6"
             >
               {t("myOrchestra", "heroTitle")}
             </motion.h1>

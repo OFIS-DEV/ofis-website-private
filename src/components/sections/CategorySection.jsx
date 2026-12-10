@@ -9,7 +9,7 @@ export default function CategorySection() {
     <SectionWrapper bg="cream" size="lg">
       <div className="max-w-3xl mx-auto">
         <AnimatedSection>
-          <span className="text-xs font-body font-semibold tracking-[0.2em] uppercase text-gold-700">
+          <span className="eyebrow text-rosewood-deep">
             {t("home", "categoryEyebrow")}
           </span>
           <h2 className="mt-3 text-3xl sm:text-4xl lg:text-5xl font-heading text-navy-900">

@@ -8,7 +8,7 @@ export default function NotFound() {
   return (
     <section className="relative min-h-screen flex items-center justify-center bg-navy-900 overflow-hidden">
       {/* Background gradient */}
-      <div className="absolute inset-0 bg-linear-to-br from-navy-950 via-navy-900 to-navy-800" />
+      <div className="absolute inset-0 bg-midnight" />
 
       {/* Decorative elements */}
       <div className="absolute inset-0 opacity-5">
@@ -21,7 +21,7 @@ export default function NotFound() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.1 }}
-          className="text-xs font-body font-semibold tracking-[0.25em] uppercase text-gold-400 mb-6"
+          className="eyebrow text-rosewood mb-6"
         >
           {t("notFound", "eyebrow")}
         </motion.p>

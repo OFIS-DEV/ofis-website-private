@@ -5,8 +5,8 @@ import { useLanguage } from "../../context/LanguageContext";
 import { getNavigation } from "../../data/navigation";
 import { getSiteMetadata } from "../../data/siteMetadata";
 import LanguageToggle from "../ui/LanguageToggle";
-import orchestraWhite from "../../assets/images/OrchestraWhite.png";
-import myOrchestraWhite from "../../assets/images/MyOrchestraWhite.png";
+import { Logo } from "../brand/Logo";
+import myOrchestraWhite from "../../assets/images/MyOrchestraMidnight.png";
 
 export default function MobileMenu({ open, onClose }) {
   const [expanded, setExpanded] = useState(null);
@@ -39,15 +39,11 @@ export default function MobileMenu({ open, onClose }) {
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
             transition={{ duration: 0.3, ease: [0.25, 0.1, 0.25, 1] }}
-            className="fixed top-0 right-0 bottom-0 w-full max-w-sm bg-navy-900 z-50 overflow-y-auto"
+            className="fixed top-0 right-0 bottom-0 w-full sm:max-w-md bg-midnight z-50 overflow-y-auto"
           >
             {/* Close button */}
             <div className="flex items-center justify-between p-6">
-              <img
-                src={orchestraWhite}
-                alt="Orchestra"
-                className="h-7 w-auto"
-              />
+              <Logo className="h-[34px] w-auto text-white" />
               <div className="flex items-center gap-3">
                 <LanguageToggle transparent />
                 <button
@@ -75,12 +71,12 @@ export default function MobileMenu({ open, onClose }) {
             {/* Navigation */}
             <nav className="px-6 pb-8">
               {nav.map((item) => (
-                <div key={item.path} className="border-b border-navy-800">
+                <div key={item.path} className="border-b border-white/10">
                   {item.children ? (
                     <>
                       <button
                         onClick={() => toggleExpand(item.path)}
-                        className="w-full flex items-center justify-between py-4 text-white/90 hover:text-white text-lg font-medium"
+                        className="w-full flex items-center justify-between py-4 text-white/90 hover:text-white display text-[30px]"
                       >
                         {item.label}
                         <svg
@@ -135,7 +131,7 @@ export default function MobileMenu({ open, onClose }) {
                     <Link
                       to={item.path}
                       onClick={onClose}
-                      className="block py-4 text-white/90 hover:text-white text-lg font-medium"
+                      className="block py-4 text-white/90 hover:text-white display text-[30px]"
                     >
                       {item.label}
                     </Link>
@@ -170,7 +166,7 @@ export default function MobileMenu({ open, onClose }) {
                 <Link
                   to="/myorchestra"
                   onClick={onClose}
-                  className="flex items-center justify-center px-6 py-3 bg-gold-700 rounded-md hover:bg-gold-600 transition-colors"
+                  className="flex items-center justify-center px-6 py-4 bg-rosewood rounded-full hover:bg-gold-300 transition-colors"
                 >
                   <img
                     src={myOrchestraWhite}

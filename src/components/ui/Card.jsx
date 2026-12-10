@@ -12,13 +12,13 @@ export default function Card({
 }) {
   const content = (
     <div
-      className={`bg-white border border-warm-gray-100 rounded-lg p-8 lg:p-10 shadow-card hover:shadow-card-hover transition-all duration-300 hover:-translate-y-1 h-full flex flex-col ${
-        accentTop ? "border-t-4 border-t-gold-700" : ""
+      className={`bg-white border border-midnight/10 rounded-2xl p-8 lg:p-10 transition-colors duration-300 hover:border-midnight/30 h-full flex flex-col ${
+        accentTop ? "" : ""
       } ${className}`}
     >
       {icon && <div className="mb-6 text-gold-700">{icon}</div>}
       {title && (
-        <h3 className="text-xl lg:text-2xl font-heading text-navy-900 mb-4">
+        <h3 className="text-[22px] lg:text-[26px] text-midnight mb-4">
           {title}
         </h3>
       )}
@@ -29,9 +29,9 @@ export default function Card({
       )}
       {children}
       {href && (
-        <div className="mt-6 pt-4 border-t border-warm-gray-100">
-          <span className="text-sm font-semibold text-navy-900 tracking-wider uppercase group-hover:text-gold-700 transition-colors">
-            {ctaText} &rarr;
+        <div className="mt-8">
+          <span className="text-[15px] font-semibold text-midnight underline decoration-rosewood-deep decoration-1 underline-offset-[6px] group-hover:decoration-2">
+            {ctaText}
           </span>
         </div>
       )}

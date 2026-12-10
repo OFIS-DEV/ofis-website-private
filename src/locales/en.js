@@ -139,7 +139,7 @@ export default {
     heroEyebrow: "The Essence",
     heroTitle: "Replacing fragmentation with stewardship.",
     heroDescription:
-      "Many estates are managed in fragments. The wealth manager(s) look(s) at the portfolio. The tax advisor at the return. The notary at the structure. The auditor at the holding company. All competent, all separate. What is missing is that one office that sees the whole as a single structure — and takes responsibility for it.",
+      "Many estates are managed in fragments. The wealth manager looks at the portfolio. The tax advisor at the return. The notary at the structure. The auditor at the holding company. All competent, all separate. What is missing is that one office that sees the whole as a single structure — and takes responsibility for it.",
 
     visionEyebrow: "Our Vision",
     visionTitle: "Controlled, not just managed",
@@ -486,13 +486,13 @@ export default {
     arithmeticRow1Tier: "Fixed fee (indicative)",
     arithmeticRow1Value: "ca. € 40m",
     arithmeticRow1Delta: "—",
-    arithmeticRow2Tier: "0.75% AUM",
+    arithmeticRow2Tier: "0.75% of assets",
     arithmeticRow2Value: "ca. € 36m",
     arithmeticRow2Delta: "− € 4m",
-    arithmeticRow3Tier: "1.00% AUM",
+    arithmeticRow3Tier: "1.00% of assets",
     arithmeticRow3Value: "ca. € 33m",
     arithmeticRow3Delta: "− € 7m",
-    arithmeticRow4Tier: "1.25% AUM",
+    arithmeticRow4Tier: "1.25% of assets",
     arithmeticRow4Value: "ca. € 31m",
     arithmeticRow4Delta: "− € 9m",
     arithmeticFootnote:

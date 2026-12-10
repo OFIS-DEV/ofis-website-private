@@ -222,8 +222,8 @@ export default function NieuwsArtikel() {
     return (
       <PageTransition>
         <section className="relative bg-navy-900 overflow-hidden">
-          <div className="absolute inset-0 bg-linear-to-br from-navy-950 via-navy-900 to-navy-800" />
-          <div className="relative max-w-7xl mx-auto px-6 lg:px-8 pt-40 pb-20 text-center">
+          <div className="absolute inset-0 bg-midnight" />
+          <div className="relative max-w-[1320px] mx-auto px-6 sm:px-10 lg:px-14 pt-40 pb-20 text-center">
             <h1 className="text-3xl sm:text-4xl font-heading text-white mb-4">
               {t("news", "articleNotFound")}
             </h1>
@@ -443,7 +443,7 @@ export default function NieuwsArtikel() {
 
           {/* Article Body with optional TOC sidebar */}
           <section ref={articleRef} className="bg-white py-16 lg:py-20">
-            <div className="max-w-7xl mx-auto px-6 lg:px-8">
+            <div className="max-w-[1320px] mx-auto px-6 sm:px-10 lg:px-14">
               <div className="flex gap-16">
                 {/* Sticky sidebar — desktop only.
                     TOC list renders when at least one h2/h3 heading exists.

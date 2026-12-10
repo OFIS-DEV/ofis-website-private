@@ -19,7 +19,7 @@ export default function SectionWrapper({
 }) {
   return (
     <section id={id} className={`${bgColors[bg]} ${paddings[size]} ${className}`}>
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">{children}</div>
+      <div className="max-w-[1320px] mx-auto px-6 sm:px-10 lg:px-14">{children}</div>
     </section>
   );
 }
