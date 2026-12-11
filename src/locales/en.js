@@ -462,12 +462,6 @@ export default {
     quickLink3: "About Us",
     quickLink4: "News & Opinion",
     quickLink5: "Contact",
-    legalLink1: "General Terms Orchestra B.V.",
-    legalLink2: "General Terms Orchestra G&A",
-    legalLink3: "General Terms MyOrchestra BV",
-    legalLink4: "Privacy & Cookie Policy",
-    legalLink5: "Sustainability Statement",
-    legalLink6: "Remuneration Policy",
   },
 
   fixedFee: {

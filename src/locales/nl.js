@@ -460,12 +460,6 @@ export default {
     quickLink3: "Over Ons",
     quickLink4: "Nieuws & Opinie",
     quickLink5: "Contact",
-    legalLink1: "Algemene Voorwaarden Orchestra B.V.",
-    legalLink2: "Algemene Voorwaarden Orchestra G&A",
-    legalLink3: "Algemene Voorwaarden MyOrchestra BV",
-    legalLink4: "Privacy- & Cookiebeleid",
-    legalLink5: "Duurzaamheidsverklaring",
-    legalLink6: "Beloningsbeleid",
   },
 
   fixedFee: {
