@@ -22,7 +22,14 @@ export default {
     ctaTitle: "Ready to log in?",
     ctaSubtitle: "Log in to MyOrchestra for immediate access to your financial overview, documents and reports.",
   },
+  documents: {
+    title: "Documents",
+    subtitle: "Our current terms, statements and agreements. Each document opens as a PDF in a new tab. The documents are in Dutch.",
+    otherTitle: "Other documents",
+  },
+
   titles: {
+    documents: "Documents",
     home: "Home",
     myOrchestra: "MyOrchestra",
     deEssentie: "The Essence",
