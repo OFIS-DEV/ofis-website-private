@@ -8,8 +8,8 @@ import useScrollDirection from "../../hooks/useScrollDirection";
 import LanguageToggle from "../ui/LanguageToggle";
 import NavDropdown from "./NavDropdown";
 import MobileMenu from "./MobileMenu";
-import orchestraBlue from "../../assets/images/OrchestraBlue.png";
-import orchestraWhite from "../../assets/images/OrchestraWhite.png";
+import orchestraMidnight from "../../assets/images/orchestra-logo-midnight.svg";
+import orchestraWhite from "../../assets/images/orchestra-logo-white.svg";
 import myOrchestraWhite from "../../assets/images/MyOrchestraWhite.png";
 
 export default function Navbar() {
@@ -42,11 +42,11 @@ export default function Navbar() {
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <div className="flex items-center justify-between h-20">
             {/* Logo */}
-            <Link to="/" className="flex items-center gap-3">
+            <Link to="/" className="flex shrink-0 items-center gap-3">
               <img
-                src={useTransparent ? orchestraWhite : orchestraBlue}
-                alt="Orchestra"
-                className="h-8 w-auto"
+                src={useTransparent ? orchestraWhite : orchestraMidnight}
+                alt="Orchestra private office, charity office"
+                className="h-12 lg:h-10 xl:h-14 w-auto max-w-none"
               />
             </Link>
 

@@ -5,7 +5,7 @@ import { useLanguage } from "../../context/LanguageContext";
 import { getNavigation } from "../../data/navigation";
 import { getSiteMetadata } from "../../data/siteMetadata";
 import LanguageToggle from "../ui/LanguageToggle";
-import orchestraWhite from "../../assets/images/OrchestraWhite.png";
+import orchestraWhite from "../../assets/images/orchestra-logo-white.svg";
 import myOrchestraWhite from "../../assets/images/MyOrchestraWhite.png";
 
 export default function MobileMenu({ open, onClose }) {
@@ -45,8 +45,8 @@ export default function MobileMenu({ open, onClose }) {
             <div className="flex items-center justify-between p-6">
               <img
                 src={orchestraWhite}
-                alt="Orchestra"
-                className="h-7 w-auto"
+                alt="Orchestra private office, charity office"
+                className="h-12 w-auto shrink-0"
               />
               <div className="flex items-center gap-3">
                 <LanguageToggle transparent />
